@@ -1,0 +1,2823 @@
+<!DOCTYPE html>
+<html lang="ku-badini" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEW | پەخشێ ڕاستەوخۆ، نووچەیێن ئەڤرۆ، سەقا، کولتوور و پەرتووک</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Vazirmatn & Cairo & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@200;400;600;700;800;900&family=Vazirmatn:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- HLS.js for Direct In-Site Live TV Streaming -->
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.7/dist/hls.min.js"></script>
+    <!-- Leaflet Interactive World Map CSS & JS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+
+    <style>
+        body {
+            font-family: 'Vazirmatn', 'Cairo', 'Inter', sans-serif;
+            background-color: #f4f7fc;
+            color: #0f172a;
+            overflow-x: hidden;
+        }
+
+        .md-ava-header {
+            background: linear-gradient(180deg, #031d49 0%, #052b6b 100%);
+        }
+
+        .editorial-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 16px -4px rgba(15, 23, 42, 0.06);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+
+        .editorial-card:hover {
+            transform: translateY(-3px);
+            border-color: #0657e4;
+            box-shadow: 0 14px 28px -8px rgba(6, 87, 228, 0.16);
+        }
+
+        .ava-section-bar {
+            position: relative;
+            padding-right: 14px;
+        }
+
+        .ava-section-bar::before {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 4px;
+            bottom: 4px;
+            width: 5px;
+            border-radius: 9999px;
+            background: linear-gradient(180deg, #0657e4 0%, #7c3aed 100%);
+        }
+
+        .book-3d-wrapper {
+            perspective: 1000px;
+        }
+
+        .book-3d-object {
+            position: relative;
+            transform-style: preserve-3d;
+            transform: rotateY(-15deg) rotateX(3deg);
+            transition: transform 0.45s ease;
+            box-shadow: -10px 14px 24px rgba(4, 37, 92, 0.3);
+        }
+
+        .book-3d-wrapper:hover .book-3d-object {
+            transform: rotateY(-3deg) rotateX(0deg) scale(1.03);
+        }
+
+        .apple-weather-shell {
+            background:
+                radial-gradient(ellipse at 50% 0%, rgba(71, 85, 105, 0.52) 0%, rgba(15, 23, 42, 0.92) 62%, #0b1120 100%),
+                url('https://commons.wikimedia.org/wiki/Special:FilePath/Duhok%2C%20Kurdistan%2C%20Iraq.JPG?width=1280');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .apple-glass-card {
+            background: rgba(30, 41, 59, 0.55);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .apple-temp-num {
+            font-family: -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
+            font-weight: 200;
+            letter-spacing: -0.04em;
+        }
+
+        #world-leaflet-map {
+            width: 100%;
+            height: 440px;
+            border-radius: 22px;
+            z-index: 10;
+        }
+
+        ::-webkit-scrollbar {
+            width: 7px;
+            height: 7px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #e2e8f0;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #0657e4;
+            border-radius: 9999px;
+        }
+
+        @keyframes ticker-scroll {
+            0% {
+                transform: translateX(0%);
+            }
+            100% {
+                transform: translateX(50%);
+            }
+        }
+
+        .ava-ticker-track {
+            display: flex;
+            width: max-content;
+            animation: ticker-scroll 34s linear infinite;
+        }
+
+        .ava-ticker-track:hover {
+            animation-play-state: paused;
+        }
+
+        /* Dark Mode Global Theme Overrides */
+        body.dark-mode {
+            background-color: #090e1a;
+            color: #f1f5f9;
+        }
+
+        body.dark-mode .md-ava-header {
+            background: linear-gradient(180deg, #020817 0%, #07142e 100%);
+            border-bottom-color: rgba(56, 189, 248, 0.15);
+        }
+
+        body.dark-mode #section-hero-breaking {
+            background-color: #0b1222;
+            border-bottom-color: #1e293b;
+        }
+
+        body.dark-mode .editorial-card,
+        body.dark-mode .bg-white {
+            background-color: #111827 !important;
+            border-color: #1f2937 !important;
+            color: #f1f5f9 !important;
+        }
+
+        body.dark-mode .bg-slate-50,
+        body.dark-mode .bg-slate-100,
+        body.dark-mode #reader-text-view {
+            background-color: #161f33 !important;
+            border-color: #27354f !important;
+            color: #e2e8f0 !important;
+        }
+
+        body.dark-mode .bg-blue-50,
+        body.dark-mode .bg-purple-50 {
+            background-color: rgba(30, 58, 138, 0.28) !important;
+            border-color: rgba(96, 165, 250, 0.25) !important;
+        }
+
+        body.dark-mode .text-\[\#04255c\],
+        body.dark-mode .text-slate-900,
+        body.dark-mode .text-slate-800 {
+            color: #f8fafc !important;
+        }
+
+        body.dark-mode .text-slate-700,
+        body.dark-mode .text-slate-600 {
+            color: #cbd5e1 !important;
+        }
+
+        body.dark-mode .text-slate-500,
+        body.dark-mode .text-slate-400 {
+            color: #94a3b8 !important;
+        }
+
+        body.dark-mode .border-slate-100,
+        body.dark-mode .border-slate-200,
+        body.dark-mode .border-blue-100,
+        body.dark-mode .border-blue-200,
+        body.dark-mode .border-purple-100,
+        body.dark-mode .border-purple-200 {
+            border-color: #1e293b !important;
+        }
+
+        body.dark-mode input,
+        body.dark-mode textarea,
+        body.dark-mode select {
+            background-color: #0f172a !important;
+            color: #f8fafc !important;
+            border-color: #334155 !important;
+        }
+
+        body.dark-mode .from-slate-50.to-blue-50\/60 {
+            background: linear-gradient(135deg, #0f172a 0%, #172554 100%) !important;
+        }
+
+        body.dark-mode ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen flex flex-col selection:bg-purple-600 selection:text-white">
+
+    <!-- 1. NEW NEWS OFFICIAL HEADER -->
+    <header class="md-ava-header sticky top-0 z-50 text-white shadow-lg border-b border-white/10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-3">
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button type="button" onclick="switchSection('all')" class="flex items-center gap-2.5 text-right group focus:outline-none">
+                    <div class="relative flex items-center justify-center py-1 group-hover:scale-105 transition-transform">
+                        <svg width="108" height="34" viewBox="0 0 176 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="avaNewWhiteMain" x1="0" y1="8" x2="170" y2="40" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#ffffff"/>
+                                    <stop offset="100%" stop-color="#e0f2fe"/>
+                                </linearGradient>
+                                <linearGradient id="avaNewRibbonFold" x1="20" y1="8" x2="150" y2="40" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#38bdf8"/>
+                                    <stop offset="100%" stop-color="#0ea5e9"/>
+                                </linearGradient>
+                            </defs>
+                            <path d="M10 38V14C10 10.6 14.3 9.1 16.4 11.8L37 36.2C39.1 38.9 43.4 37.4 43.4 34V10" stroke="url(#avaNewWhiteMain)" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M15.2 11.2L38.2 36.8" stroke="url(#avaNewRibbonFold)" stroke-width="9.5" stroke-linecap="round"/>
+                            <path d="M84 11H62C58.7 11 56 13.7 56 17V31C56 34.3 58.7 37 62 37H84" stroke="url(#avaNewWhiteMain)" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M58 24H80" stroke="url(#avaNewRibbonFold)" stroke-width="9" stroke-linecap="round"/>
+                            <path d="M98 11L108.5 36.5C109.6 39.2 113.4 39.3 114.6 36.6L123 18.5C124.2 15.8 128 15.8 129.2 18.5L137.6 36.6C138.8 39.3 142.6 39.2 143.7 36.5L154 11" stroke="url(#avaNewWhiteMain)" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M114.6 36.6L123 18.5C124.2 15.8 128 15.8 129.2 18.5L137.6 36.6" stroke="url(#avaNewRibbonFold)" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle cx="166" cy="34.5" r="5" fill="#38bdf8"/>
+                        </svg>
+                    </div>
+                </button>
+
+                <!-- Header Weather Pill -->
+                <button type="button" onclick="switchSection('weather')" title="کلیک بکە بۆ سەقایێ تەمام" class="flex items-center gap-2 px-2.5 sm:px-3 py-1.5 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/15 backdrop-blur-md transition text-right shrink-0">
+                    <div id="hdr-weather-icon-box" class="w-7 h-7 rounded-xl bg-sky-500/25 flex items-center justify-center text-amber-300 text-sm shrink-0">
+                        <i id="hdr-weather-icon" class="fa-solid fa-cloud-moon"></i>
+                    </div>
+                    <div class="leading-tight">
+                        <div class="flex items-center gap-1.5">
+                            <span id="hdr-weather-city" class="text-[11px] font-black text-white">دهۆک</span>
+                            <span id="hdr-weather-temp" class="text-xs font-black text-sky-300" dir="ltr">6°</span>
+                            <span id="hdr-weather-daynight" class="px-1.5 py-0.2 rounded-md bg-indigo-500/40 text-[9px] font-black text-sky-100">شەڤ</span>
+                        </div>
+                        <div class="flex items-center gap-1.5 text-[10px] font-bold text-sky-100/85">
+                            <span id="hdr-weather-cond">عەورە</span>
+                            <span class="opacity-50">•</span>
+                            <span id="hdr-weather-hl" dir="ltr">13° / 6°</span>
+                        </div>
+                    </div>
+                </button>
+            </div>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden lg:flex items-center gap-1">
+                <button id="nav-all" onclick="switchSection('all')" class="nav-btn active px-3.5 py-1.5 rounded-xl bg-white text-[#04255c] text-xs font-extrabold shadow transition">سەرەکی</button>
+                <button id="nav-news" onclick="switchSection('news')" class="nav-btn px-3.5 py-1.5 rounded-xl text-white/90 hover:bg-white/10 text-xs font-bold transition">نووچە</button>
+                <button id="nav-programs" onclick="scrollToAvaPrograms()" class="nav-btn px-3.5 py-1.5 rounded-xl text-white/90 hover:bg-white/10 text-xs font-bold transition">بەرنامە</button>
+                <button id="nav-history" onclick="switchSection('history')" class="nav-btn px-3.5 py-1.5 rounded-xl text-amber-300 hover:bg-white/10 text-xs font-extrabold transition flex items-center gap-1">
+                    <i class="fa-solid fa-film"></i> <span id="nav-history-label">ڤیدیۆیێن مێژوویی</span>
+                </button>
+                <button id="nav-live" onclick="switchSection('live')" class="nav-btn px-3.5 py-1.5 rounded-xl bg-rose-600/90 hover:bg-rose-600 text-white text-xs font-black transition flex items-center gap-1.5 shadow-sm">
+                    <span class="w-2 h-2 rounded-full bg-white animate-ping"></span> <span id="nav-live-label">پەخشێ ڕاستەوخۆ</span>
+                </button>
+                <button id="nav-ai" onclick="switchSection('ai')" class="nav-btn px-3.5 py-1.5 rounded-xl text-white/90 hover:bg-white/10 text-xs font-bold transition">وەرگێڕ و AI</button>
+                <button id="nav-prices" onclick="switchSection('prices')" class="nav-btn px-3.5 py-1.5 rounded-xl text-white/90 hover:bg-white/10 text-xs font-bold transition">ئابووری</button>
+                <button id="nav-weather" onclick="switchSection('weather')" class="nav-btn px-3.5 py-1.5 rounded-xl text-white/90 hover:bg-white/10 text-xs font-bold transition">سەقا</button>
+                <button id="nav-library" onclick="switchSection('library')" class="nav-btn px-3.5 py-1.5 rounded-xl text-white/90 hover:bg-white/10 text-xs font-bold transition">پەرتووک</button>
+                <button id="nav-map" onclick="switchSection('map')" class="nav-btn px-3.5 py-1.5 rounded-xl text-white/90 hover:bg-white/10 text-xs font-bold transition">نەخشە</button>
+            </nav>
+
+            <!-- Right Controls -->
+            <div class="flex items-center gap-2">
+                <span id="lang-translating-pill" class="hidden px-2.5 py-1 rounded-xl bg-sky-400/20 border border-sky-300/40 text-sky-200 text-[10px] font-black animate-pulse">
+                    <i class="fa-solid fa-language mx-1"></i> وەرگێڕان...
+                </span>
+                <select id="site-language-select" onchange="changeLanguage(this.value)" aria-label="زمان" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-extrabold text-white focus:outline-none cursor-pointer">
+                    <option value="ku_badini" class="text-slate-900">بادینی</option>
+                    <option value="ku_sorani" class="text-slate-900">سۆرانی</option>
+                    <option value="ar" class="text-slate-900">العربية</option>
+                    <option value="en" class="text-slate-900">English</option>
+                    <option value="tr" class="text-slate-900">Türkçe</option>
+                    <option value="fr" class="text-slate-900">Français</option>
+                    <option value="fa" class="text-slate-900">فارسی</option>
+                    <option value="ru" class="text-slate-900">Русский</option>
+                    <option value="zh" class="text-slate-900">中文</option>
+                </select>
+                <button type="button" id="dark-mode-toggle-btn" onclick="toggleDarkMode()" title="دارک مۆد / شەڤ و ڕۆژ" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 flex items-center justify-center text-xs text-amber-300 transition">
+                    <i id="dark-mode-icon" class="fa-solid fa-moon"></i>
+                </button>
+                <button type="button" onclick="toggleSearchBar()" title="لێگەڕیان" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-xs transition">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+                <button type="button" onclick="toggleMobileMenu()" title="لیست" class="lg:hidden w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-sm transition">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Expandable Search Bar -->
+        <div id="header-search-bar" class="hidden border-t border-white/10 bg-[#031d49] px-4 py-3">
+            <div class="max-w-6xl mx-auto flex items-center gap-2">
+                <input id="global-search-input" type="text" oninput="handleGlobalSearch(this.value)" placeholder="ل ناڤ نووچەیێن NEW News بگەڕێ..." class="flex-1 px-4 py-2 rounded-xl bg-white text-slate-900 text-xs sm:text-sm font-bold focus:outline-none">
+                <button type="button" onclick="toggleSearchBar()" class="px-3.5 py-2 rounded-xl bg-rose-600 text-white text-xs font-black">داخستن</button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden border-t border-white/10 bg-[#031d49] px-4 py-3">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-extrabold">
+                <button onclick="switchSection('all'); toggleMobileMenu()" class="px-3 py-2 rounded-xl bg-white/10 text-right">سەرەکی</button>
+                <button onclick="switchSection('news'); toggleMobileMenu()" class="px-3 py-2 rounded-xl bg-white/10 text-right">نووچە</button>
+                <button onclick="switchSection('history'); toggleMobileMenu()" class="px-3 py-2 rounded-xl bg-amber-500/25 border border-amber-300/30 text-amber-200 text-right">ڤیدیۆیێن مێژوویی</button>
+                <button onclick="switchSection('live'); toggleMobileMenu()" class="px-3 py-2 rounded-xl bg-white/10 text-right">پەخشێ ڕاستەوخۆ</button>
+                <button onclick="switchSection('ai'); toggleMobileMenu()" class="px-3 py-2 rounded-xl bg-sky-500/30 border border-sky-300/30 text-right">وەرگێڕ و چاتێ AI</button>
+                <button onclick="switchSection('prices'); toggleMobileMenu()" class="px-3 py-2 rounded-xl bg-white/10 text-right">بازاڕ و نرخ</button>
+                <button onclick="switchSection('weather'); toggleMobileMenu()" class="px-3 py-2 rounded-xl bg-white/10 text-right">سەقا</button>
+                <button onclick="switchSection('library'); toggleMobileMenu()" class="px-3 py-2 rounded-xl bg-white/10 text-right">پەرتووک</button>
+                <button onclick="switchSection('map'); toggleMobileMenu()" class="px-3 py-2 rounded-xl bg-white/10 text-right">نەخشە</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. HOME PAGE HERO, TICKER & PROGRAMS -->
+    <section id="section-hero-breaking" class="bg-[#f4f7fc] pt-4 pb-8 px-4 sm:px-6 border-b border-slate-200">
+        <div class="max-w-6xl mx-auto space-y-6">
+            <!-- Breaking News Ticker -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex items-center h-11">
+                <div class="bg-gradient-to-l from-[#0657e4] to-purple-700 text-white px-4 h-full flex items-center gap-2 text-xs font-black shrink-0">
+                    <span class="w-2 h-2 rounded-full bg-white animate-ping"></span>
+                    <span id="ticker-breaking-label">هەواڵێ بهەز</span>
+                </div>
+                <div class="flex-1 overflow-hidden px-3 relative">
+                    <div id="ava-ticker-track" class="ava-ticker-track gap-8 text-xs font-extrabold text-[#04255c]">
+                        <button type="button" onclick="openNewsModal(3001)" class="hover:text-[#0657e4] transition shrink-0">• نەرمی ژ کوردستانێ ل سەر دوو مەرجێن زەیدی و چاڤەڕێکرنا گەڕا سێیێ یا دانوستاندنان د ناڤبەرا هەولێر و بەغدا دا</button>
+                        <button type="button" onclick="openNewsModal(3002)" class="hover:text-[#0657e4] transition shrink-0">• ئێران ڕادگەهینیت کو ئەڤرۆ ٥ کەشتی ل گەروویێ هورمز تووشی تەقینان بووینە و سێنتکۆم ڕەت دکەت</button>
+                        <button type="button" onclick="openNewsModal(3003)" class="hover:text-[#0657e4] transition shrink-0">• ئایزنکۆت خۆ بۆ سەردانا ترەمپ و دایخستنا قۆناغا نتنیاهو ئامادە دکەت</button>
+                        <button type="button" onclick="openNewsModal(3005)" class="hover:text-[#0657e4] transition shrink-0">• پلانێن نوو یێن خزمەتگوزاری و ئاڤەدانکرنێ ل هەولێر، دهۆک و سلێمانیێ دکەڤنە بوارێ جێبەجێکرنێ دا</button>
+                        <button type="button" onclick="openNewsModal(3001)" class="hover:text-[#0657e4] transition shrink-0">• نەرمی ژ کوردستانێ ل سەر دوو مەرجێن زەیدی و چاڤەڕێکرنا گەڕا سێیێ یا دانوستاندنان د ناڤبەرا هەولێر و بەغدا دا</button>
+                    </div>
+                </div>
+                <button type="button" onclick="switchSection('live')" class="hidden sm:flex items-center gap-1.5 px-3.5 h-full bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-black shrink-0 transition">
+                    <i class="fa-solid fa-tv"></i> <span id="ticker-live-btn-label">پەخشێ ڕاستەوخۆ</span>
+                </button>
+            </div>
+
+            <!-- Hero Featured Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+                <!-- Main Hero Article -->
+                <article id="hero-breaking-card" onclick="openNewsByIndex(0)" class="lg:col-span-6 editorial-card rounded-3xl overflow-hidden cursor-pointer flex flex-col justify-between group bg-white">
+                    <div class="relative aspect-[16/10] bg-slate-950 overflow-hidden">
+                        <img id="hero-news-image" src="https://commons.wikimedia.org/wiki/Special:FilePath/Secretary%20Rubio%20Meets%20with%20Iraqi%20Kurdistan%20Region%20Prime%20Minister%20(54540220126).jpg?width=1280" onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Citadel_of_Hewl%C3%AAr_%28Erbil%29%2C_Iraqi_Kurdistan.jpg/1280px-Citadel_of_Hewl%C3%AAr_%28Erbil%29%2C_Iraqi_Kurdistan.jpg'" alt="NEW News • هەرێما کوردستانێ" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-5 sm:p-6 space-y-2.5 text-right flex-1 flex flex-col justify-between">
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between text-xs">
+                                <span id="hero-breaking-label" class="px-2.5 py-1 rounded-lg bg-[#0657e4] text-white font-black">کوردستان و عێراق</span>
+                                <span id="hero-news-time" class="text-slate-500 font-bold">ئەڤرۆ • NEW NEWS</span>
+                            </div>
+                            <h1 id="hero-news-headline" class="text-lg sm:text-2xl font-black text-[#04255c] leading-[1.4] group-hover:text-[#0657e4] transition-colors">
+                                نەرمی ژ کوردستانێ ل سەر دوو مەرجێن زەیدی و چاڤەڕێکرنا گەڕا سێیێ یا دانوستاندنان د ناڤبەرا هەولێر و بەغدا دا
+                            </h1>
+                            <p id="hero-news-summary" class="text-xs sm:text-sm text-slate-600 leading-relaxed line-clamp-2">
+                                پشتی گەڕا دووێ یا پێنج دەمژمێری ل بەغدا، نەرمیەک ل دۆر ڕێکخستنا دەروازەیان هەیە و گەڕا سێیێ یا دانوستاندنان دهێتە ئەنجامدان.
+                            </p>
+                        </div>
+                        <div class="pt-2.5 border-t border-slate-100 flex items-center justify-between text-xs font-extrabold text-[#0657e4]">
+                            <span id="hero-special-file-label">دۆسیا تایبەت</span>
+                            <span id="hero-read-more-label">خواندنا تەمام ←</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Secondary Regional Story -->
+                <article onclick="openNewsByIndex(1)" class="lg:col-span-3 editorial-card rounded-3xl overflow-hidden cursor-pointer flex flex-col justify-between group bg-white">
+                    <div class="relative aspect-[16/11] lg:aspect-[4/3] bg-slate-950 overflow-hidden">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/USS_Abraham_Lincoln_%28CVN_72%29_transits_the_Strait_of_Hormuz.jpg/1280px-USS_Abraham_Lincoln_%28CVN_72%29_transits_the_Strait_of_Hormuz.jpg" alt="گەروویێ هورمز" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-4 sm:p-5 space-y-2.5 text-right flex-1 flex flex-col justify-between">
+                        <div class="space-y-2">
+                            <span id="hero-sec-cat" class="inline-block px-2.5 py-0.5 rounded-md bg-purple-100 text-purple-800 text-[11px] font-black">دەڤەر و کەنداو</span>
+                            <h2 id="hero-sec-title" class="text-sm sm:text-base font-black text-[#04255c] leading-snug group-hover:text-[#0657e4] transition-colors">
+                                ئێران ڕادگەهینیت کو ئەڤرۆ ٥ کەشتی ل گەروویێ هورمز تووشی تەقینان بووینە و سێنتکۆم ڕەت دکەت
+                            </h2>
+                            <p id="hero-sec-summary" class="text-xs text-slate-600 leading-relaxed line-clamp-3">
+                                فەرماندەهیا ناڤەندی یا ئەمریکا ئیدیعایا بوونا مینان د ڕێڕەوێن دەریایی دا ڕەت دکەت و چاڤدێریا دەریایی دژوار دکەت.
+                            </p>
+                        </div>
+                        <div class="pt-2 border-t border-slate-100 text-[11px] font-bold text-slate-400">NEW NEWS • LIVE</div>
+                    </div>
+                </article>
+
+                <!-- Two Compact Side Cards -->
+                <div class="lg:col-span-3 flex flex-col justify-between gap-4">
+                    <article onclick="openNewsByIndex(2)" class="editorial-card rounded-2xl overflow-hidden cursor-pointer flex-1 flex flex-col justify-between group bg-white">
+                        <div class="relative aspect-[16/9] bg-slate-900 overflow-hidden">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/White_House_Press_Briefing_Room.jpg/1280px-White_House_Press_Briefing_Room.jpg" alt="واشنتۆن" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-3.5 text-right space-y-1">
+                            <span id="hero-side1-cat" class="text-[10px] font-black text-[#0657e4]">جیهان و دبلۆماسی</span>
+                            <h3 id="hero-side1-title" class="text-xs sm:text-sm font-black text-[#04255c] leading-snug line-clamp-2 group-hover:text-[#0657e4]">ئایزنکۆت خۆ بۆ سەردانا ترەمپ و دایخستنا قۆناغا نتنیاهو ئامادە دکەت</h3>
+                        </div>
+                    </article>
+
+                    <article onclick="openNewsByIndex(4)" class="editorial-card rounded-2xl overflow-hidden cursor-pointer flex-1 flex flex-col justify-between group bg-white">
+                        <div class="relative aspect-[16/9] bg-slate-900 overflow-hidden">
+                            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Citadel%20of%20Hewl%C3%AAr%20(Erbil),%20Iraqi%20Kurdistan.jpg?width=1280" alt="هەولێر" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-3.5 text-right space-y-1">
+                            <span id="hero-side2-cat" class="text-[10px] font-black text-emerald-700">ئاڤەدانی و خزمەتگوزاری</span>
+                            <h3 id="hero-side2-title" class="text-xs sm:text-sm font-black text-[#04255c] leading-snug line-clamp-2 group-hover:text-[#0657e4]">پلانێن نوو یێن خزمەتگوزاری و ئاڤەدانکرنێ ل هەولێر، دهۆک و سلێمانیێ</h3>
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+            <!-- NEW TV Programs Strip -->
+            <div id="ava-tv-programs-strip" class="rounded-[28px] bg-gradient-to-l from-[#031d49] via-[#063485] to-[#0a4cc4] p-5 sm:p-7 text-white shadow-xl border border-sky-400/20 space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/15 pb-3.5">
+                    <div class="flex items-center gap-3">
+                        <span class="px-3 py-1 rounded-full bg-rose-600 text-white text-xs font-black flex items-center gap-1.5 shadow">
+                            <span class="w-2 h-2 rounded-full bg-white animate-ping"></span> NEW TV • پەخش و بەرنامە
+                        </span>
+                        <h2 class="text-base sm:text-xl font-black text-white">تەلەڤزیۆنا NEW • گەشتێن نووچەیان و بەرنامەیێن تایبەت</h2>
+                    </div>
+                    <button type="button" onclick="switchSection('live')" class="px-4 py-2 rounded-xl bg-white text-[#04255c] hover:bg-sky-100 text-xs font-black shadow transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-play text-rose-600"></i> پەخشێ ڕاستەوخۆ یێ TV
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+                    <div onclick="switchSection('live')" class="lg:col-span-5 relative rounded-2xl overflow-hidden bg-slate-950 border border-white/15 cursor-pointer group min-h-[220px] flex flex-col justify-between p-5">
+                        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Secretary%20Rubio%20Meets%20with%20Iraqi%20Kurdistan%20Region%20Prime%20Minister%20(54540220126).jpg?width=1280" alt="پەخشێ ڕاستەوخۆ" class="absolute inset-0 w-full h-full object-cover opacity-45 group-hover:scale-105 transition-transform duration-500">
+                        <div class="relative z-10 flex items-center justify-between">
+                            <span class="px-2.5 py-1 rounded-lg bg-rose-600 text-[11px] font-black">LIVE STREAM • 24/7</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-black/50 backdrop-blur text-[11px] font-bold text-sky-200">HD 1080p</span>
+                        </div>
+                        <div class="relative z-10 flex items-center justify-center my-3">
+                            <span class="w-14 h-14 rounded-full bg-white/95 text-[#0657e4] flex items-center justify-center text-xl shadow-2xl group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-play"></i>
+                            </span>
+                        </div>
+                        <div class="relative z-10 space-y-1 text-right">
+                            <div class="text-xs font-black text-sky-300">پەخشێ ڕاستەوخۆ یێ نووچەیان</div>
+                            <h3 class="text-base sm:text-lg font-black text-white leading-snug">سەحکە پەخشێ ڕاستەوخۆ یێ کەنالێن نووچەیان و ڕادیۆیا ڕاستەوخۆ</h3>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        <div onclick="openNewsModal(3006)" class="rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 p-4 backdrop-blur-md cursor-pointer transition flex flex-col justify-between gap-2 text-right">
+                            <div class="flex items-center justify-between">
+                                <span class="px-2.5 py-0.5 rounded-md bg-sky-400/25 text-sky-200 text-[10px] font-black">بەرنامێ گفتوگۆیێ • AVA</span>
+                                <span class="text-[11px] font-bold text-sky-200" dir="ltr">21:00</span>
+                            </div>
+                            <h4 class="text-sm sm:text-base font-black text-white">مۆری ئاڤا (Mori AVA)</h4>
+                            <p class="text-xs text-sky-100/85 line-clamp-2">گفتوگۆیێن سیاسی و جڤاکی یێن گەرم ل دۆر یەکەیێن نیشتەجێبوونێ، سلێمانیێ و پێشهاتێن هەرێمێ.</p>
+                        </div>
+
+                        <div onclick="openNewsModal(3007)" class="rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 p-4 backdrop-blur-md cursor-pointer transition flex flex-col justify-between gap-2 text-right">
+                            <div class="flex items-center justify-between">
+                                <span class="px-2.5 py-0.5 rounded-md bg-purple-400/25 text-purple-200 text-[10px] font-black">گەشت و کولتوور • AVA</span>
+                                <span class="text-[11px] font-bold text-sky-200" dir="ltr">20:00</span>
+                            </div>
+                            <h4 class="text-sm sm:text-base font-black text-white">شاڵ و ڕەسووکە لێرەیە</h4>
+                            <p class="text-xs text-sky-100/85 line-clamp-2">گەشتێن مەیدانی ل شنگال، وەرتێ، هەرمۆتە و گوندێن کوردستانێ بۆ نیشاندانا کولتوور و سروشتی.</p>
+                        </div>
+
+                        <div onclick="openNewsModal(3008)" class="rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 p-4 backdrop-blur-md cursor-pointer transition flex flex-col justify-between gap-2 text-right">
+                            <div class="flex items-center justify-between">
+                                <span class="px-2.5 py-0.5 rounded-md bg-amber-400/25 text-amber-200 text-[10px] font-black">خزمەتگوزاری • AVA</span>
+                                <span class="text-[11px] font-bold text-sky-200" dir="ltr">18:30</span>
+                            </div>
+                            <h4 class="text-sm sm:text-base font-black text-white">بە ڕزگار بڵێ و ڕێشۆ شۆ</h4>
+                            <p class="text-xs text-sky-100/85 line-clamp-2">بەدواداچوونا کێشەیێن کارەبێ، دەرمانخانەیان و پرسا هەولێر و بەغدا ب شێوەیەکێ ڕاستەوخۆ.</p>
+                        </div>
+
+                        <div onclick="openNewsModal(3009)" class="rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 p-4 backdrop-blur-md cursor-pointer transition flex flex-col justify-between gap-2 text-right">
+                            <div class="flex items-center justify-between">
+                                <span class="px-2.5 py-0.5 rounded-md bg-emerald-400/25 text-emerald-200 text-[10px] font-black">دراما و هونەر • AVA</span>
+                                <span class="text-[11px] font-bold text-sky-200" dir="ltr">22:30</span>
+                            </div>
+                            <h4 class="text-sm sm:text-base font-black text-white">زنجیرە درامایا گەوهەر و خوشکەکانی</h4>
+                            <p class="text-xs text-sky-100/85 line-clamp-2">ئێک ژ پر بینەرترین بەرهەمێن درامی یێن AVA Media کو پتر ژ ملیۆنەک بینەر د ئەڵقەیان دا هەبوون.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. MAIN INTERACTIVE SECTIONS -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 space-y-10">
+        <!-- News Feed & Market Sidebar -->
+        <section id="section-news" class="space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+                <h2 id="sec-news-title" class="ava-section-bar text-lg sm:text-xl font-black text-[#04255c]">دووماهیک نووچەیێن ئەڤرۆ • NEW News</h2>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="filterNews('all')" id="news-tab-all" class="news-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-[#0657e4] text-white shadow-sm">هەمی</button>
+                    <button onclick="filterNews('iraq_kurdistan')" id="news-tab-iraq_kurdistan" class="news-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-blue-50 text-[#04255c]">کوردستان و عێراق</button>
+                    <button onclick="filterNews('diplomacy')" id="news-tab-diplomacy" class="news-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-blue-50 text-[#04255c]">جیهان</button>
+                    <button onclick="filterNews('arabic_live')" id="news-tab-arabic_live" class="news-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-blue-50 text-[#04255c]">دەڤەر</button>
+                    <button onclick="filterNews('alhadath')" id="news-tab-alhadath" class="news-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-blue-50 text-[#04255c]">الحدث • Al Hadath</button>
+                    <button onclick="syncRudawFeed(true)" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-[#04255c] hover:bg-[#0657e4] text-white transition">
+                        <i class="fa-solid fa-rotate mx-1"></i> نووکرن
+                    </button>
+                    <span id="news-feed-status" role="status" class="max-w-[280px] text-[10px] font-bold text-slate-500">هەواڵێن نموونەیی؛ فیدا ڕاستەوخۆ نەهاتییە ڕێکخستن.</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <div id="news-grid" class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-5"></div>
+                <aside class="lg:col-span-4 space-y-5">
+                    <div onclick="switchSection('prices')" class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm cursor-pointer hover:border-[#0657e4] transition space-y-3">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+                            <span class="ava-section-bar text-sm font-black text-[#04255c]">بۆرسە و بازاڕێ کوردستانێ</span>
+                            <span class="text-[11px] font-extrabold text-[#0657e4]">هەمی نرخ ←</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2.5 text-xs">
+                            <div class="bg-slate-50 rounded-xl p-3 border border-slate-100">
+                                <div class="text-slate-500 font-bold">100 دۆلار (دهۆک)</div>
+                                <div class="text-base font-black text-emerald-700 mt-0.5" dir="ltr">167,800 IQD</div>
+                            </div>
+                            <div class="bg-slate-50 rounded-xl p-3 border border-slate-100">
+                                <div class="text-slate-500 font-bold">زێڕ عەیار 21</div>
+                                <div class="text-base font-black text-amber-600 mt-0.5" dir="ltr">863,000 IQD</div>
+                            </div>
+                            <div class="bg-slate-50 rounded-xl p-3 border border-slate-100">
+                                <div class="text-slate-500 font-bold">بەنزین موحەسەن</div>
+                                <div class="text-base font-black text-[#04255c] mt-0.5" dir="ltr">1,910 IQD</div>
+                            </div>
+                            <div class="bg-slate-50 rounded-xl p-3 border border-slate-100">
+                                <div class="text-slate-500 font-bold">گازا سپی (1L)</div>
+                                <div class="text-base font-black text-purple-700 mt-0.5" dir="ltr">2,050 IQD</div>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- Live TV & Radio Section -->
+        <section id="section-live" class="hidden editorial-card rounded-3xl p-5 sm:p-8 space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-blue-100 pb-4">
+                <div>
+                    <h2 class="text-lg sm:text-2xl font-black text-[#04255c]">پەخشێ ڕاستەوخۆ یێ هەمی کەنالێن کوردی و عەرەبی</h2>
+                    <p class="text-xs font-bold text-slate-500 mt-0.5">الحدث، العربية، الجزيرة، الشرق، رووداو، كوردستان ٢٤، AVA TV و زێدەتر</p>
+                </div>
+                <button type="button" onclick="switchSection('all')" class="px-3.5 py-1.5 rounded-full text-xs font-black bg-[#04255c] hover:bg-[#0657e4] text-white transition">← سەرەکی</button>
+            </div>
+            <div class="relative aspect-video w-full rounded-3xl overflow-hidden bg-slate-950 border-2 border-[#0657e4]/30 shadow-2xl">
+                <video id="insite-live-video" class="w-full h-full object-contain bg-black" controls autoplay playsinline></video>
+                <iframe id="insite-live-youtube" class="hidden w-full h-full bg-black" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                <div class="absolute top-4 right-4 z-20 pointer-events-none">
+                    <span id="active-channel-badge" class="px-3.5 py-1.5 rounded-full bg-rose-600/95 text-white text-xs font-black shadow-lg">الحدث • Al Hadath LIVE</span>
+                </div>
+            </div>
+
+            <!-- Filter Tabs for Kurdish & Arabic Live Channels -->
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" id="ch-filter-all" onclick="filterLiveChannels('all')" class="ch-filter-btn px-4 py-1.5 rounded-xl bg-[#0657e4] text-white text-xs font-black shadow-sm transition">هەمی کەنال (١٦)</button>
+                    <button type="button" id="ch-filter-kurdish" onclick="filterLiveChannels('kurdish')" class="ch-filter-btn px-4 py-1.5 rounded-xl bg-slate-100 hover:bg-blue-50 text-[#04255c] text-xs font-extrabold transition">کەنالێن کوردی</button>
+                    <button type="button" id="ch-filter-arabic" onclick="filterLiveChannels('arabic')" class="ch-filter-btn px-4 py-1.5 rounded-xl bg-slate-100 hover:bg-blue-50 text-[#04255c] text-xs font-extrabold transition">کەنالێن عەرەبی (الحدث و الحدث...)</button>
+                </div>
+                <span class="text-[11px] font-bold text-slate-500"><i class="fa-solid fa-satellite-dish text-[#0657e4] mx-1"></i> پەخشێ ڕاستەوخۆ ٢٤/٧</span>
+            </div>
+
+            <div id="channel-list" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3"></div>
+
+            <div class="pt-2 border-t border-slate-100 space-y-3">
+                <h3 class="ava-section-bar text-sm font-black text-[#04255c]">ڕادیۆیێن ڕاستەوخۆ یێن کوردی و عەرەبی</h3>
+                <div id="radio-station-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+                <audio id="insite-news-radio-audio" controls preload="none" class="w-full h-9 rounded-lg"></audio>
+            </div>
+        </section>
+
+        <!-- Economy & Prices Section -->
+        <section id="section-prices" class="hidden editorial-card rounded-3xl p-5 sm:p-8 space-y-6">
+            <div class="flex items-center justify-between border-b border-blue-100 pb-4">
+                <h2 class="text-xl sm:text-2xl font-black text-[#04255c]">نرخێ دۆلار، زێڕ و سووتەمەنیێ</h2>
+                <button onclick="switchSection('all')" class="px-3.5 py-1.5 rounded-full text-xs font-black bg-[#04255c] text-white">← سەرەکی</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="rounded-2xl bg-[#04255c] text-white p-5">
+                    <div class="text-xs text-sky-200">100 دۆلار</div>
+                    <div id="price-usd-100" class="text-2xl font-black mt-1" dir="ltr">167,800 IQD</div>
+                </div>
+                <div class="rounded-2xl bg-amber-600 text-white p-5">
+                    <div class="text-xs text-amber-100">زێڕ عەیار 21</div>
+                    <div id="price-gold-21" class="text-2xl font-black mt-1" dir="ltr">863,000 IQD</div>
+                </div>
+                <div class="rounded-2xl bg-purple-700 text-white p-5">
+                    <div class="text-xs text-purple-200">بەنزین (1L)</div>
+                    <div id="price-petrol-main" class="text-2xl font-black mt-1" dir="ltr">1,910 IQD</div>
+                </div>
+                <div class="rounded-2xl bg-emerald-700 text-white p-5">
+                    <div class="text-xs text-emerald-200">گازا سپی (1L)</div>
+                    <div id="price-gas-main" class="text-2xl font-black mt-1" dir="ltr">2,050 IQD</div>
+                </div>
+            </div>
+            <div id="governorates-fuel-table"></div>
+        </section>
+
+        <!-- Historical Documentaries Section -->
+        <section id="section-history" class="hidden editorial-card rounded-3xl p-5 sm:p-8 space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-blue-100 pb-4">
+                <div>
+                    <h2 class="text-xl sm:text-2xl font-black text-[#04255c]">ڤیدیۆیێن مێژوویی و دۆکیۆمێنتاری (@Badr3 & @samehsanad)</h2>
+                    <p class="text-xs font-bold text-slate-500 mt-0.5">بەرنامە و چیرۆکێن مێژوویی یێن بدر العلوي و سامح سند ب شێوەیێ ڕاستەوخۆ</p>
+                </div>
+                <button type="button" onclick="switchSection('all')" class="px-3.5 py-1.5 rounded-full text-xs font-black bg-[#04255c] text-white">← سەرەکی</button>
+            </div>
+            <div class="relative aspect-video w-full rounded-3xl overflow-hidden bg-slate-950 border-2 border-[#0657e4]/30 shadow-xl">
+                <iframe id="history-youtube-iframe" class="w-full h-full bg-black" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+            <div id="history-videos-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+        </section>
+
+        <!-- Apple-Style Live Weather Section -->
+        <section id="section-weather" class="hidden apple-weather-shell rounded-[32px] p-5 sm:p-8 text-white shadow-2xl space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/15 pb-4">
+                <div id="aw-city-pills" class="flex flex-wrap items-center gap-2"></div>
+                <button type="button" onclick="switchSection('all')" class="px-3.5 py-1.5 rounded-full text-xs font-black bg-white/15 hover:bg-white/25 text-white transition">← سەرەکی</button>
+            </div>
+
+            <div class="text-center space-y-2 py-2">
+                <div id="aw-region" class="text-xs font-bold text-sky-200">پارێزگەها دهۆکێ • هەرێما کوردستانێ</div>
+                <h2 id="aw-city-name" class="text-2xl sm:text-3xl font-black">دهۆک (Duhok)</h2>
+                <div class="flex items-center justify-center gap-3">
+                    <i id="aw-hero-icon" class="fa-solid fa-cloud-sun text-3xl sm:text-4xl text-amber-300"></i>
+                    <span id="aw-current-temp" class="apple-temp-num text-6xl sm:text-7xl" dir="ltr">6°</span>
+                </div>
+                <div id="aw-condition" class="text-sm sm:text-base font-extrabold text-sky-100">عەورە و سار</div>
+                <div id="aw-hl" class="text-xs font-bold text-sky-200/90" dir="ltr">H:12°  L:2°</div>
+            </div>
+
+            <!-- Snow & Fog Alerts -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="apple-glass-card rounded-2xl p-4 flex items-center gap-3 text-right">
+                    <i class="fa-solid fa-snowflake text-2xl text-sky-300"></i>
+                    <div>
+                        <div class="text-xs font-black text-sky-200">پێشبینیا بەفر بارینێ</div>
+                        <div id="aw-snow-days-text" class="text-xs font-bold text-white mt-0.5">د ١٠ ڕۆژێن بهێت دا چاڤدێری دهێتە کرن.</div>
+                    </div>
+                </div>
+                <div class="apple-glass-card rounded-2xl p-4 flex items-center gap-3 text-right">
+                    <i class="fa-solid fa-smog text-2xl text-amber-300"></i>
+                    <div>
+                        <div class="text-xs font-black text-amber-200">پێشبینیا مژ و تەمێ</div>
+                        <div id="aw-fog-days-text" class="text-xs font-bold text-white mt-0.5">د ١٠ ڕۆژێن بهێت دا چاڤدێری دهێتە کرن.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hourly Strip -->
+            <div class="apple-glass-card rounded-3xl p-4 space-y-3">
+                <div class="text-xs font-black text-sky-200 text-right">پێشبینیا دەمژمێری</div>
+                <div id="aw-hourly-strip" class="grid grid-cols-4 sm:grid-cols-8 gap-2 text-center"></div>
+            </div>
+
+            <!-- 10-Day Forecast -->
+            <div class="apple-glass-card rounded-3xl p-4 sm:p-5 space-y-2">
+                <div class="text-xs font-black text-sky-200 text-right border-b border-white/10 pb-2">پێشبینیا ١٠ ڕۆژێن بهێت</div>
+                <div id="aw-10day-list" class="divide-y divide-white/10"></div>
+            </div>
+
+            <!-- Detailed Meteorological Grid -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 text-right">
+                <div class="apple-glass-card rounded-2xl p-3.5">
+                    <div class="text-[11px] text-sky-200 font-bold">با (Wind)</div>
+                    <div id="aw-detail-wind" class="text-base font-black mt-1" dir="ltr">14 km/h</div>
+                    <div id="aw-detail-wind-dir" class="text-[10px] text-sky-100/80 mt-0.5">باکوور</div>
+                </div>
+                <div class="apple-glass-card rounded-2xl p-3.5">
+                    <div class="text-[11px] text-sky-200 font-bold">شێ (Humidity)</div>
+                    <div id="aw-detail-humidity" class="text-base font-black mt-1" dir="ltr">82%</div>
+                    <div id="aw-detail-dew" class="text-[10px] text-sky-100/80 mt-0.5" dir="ltr">Dew Point: 3°</div>
+                </div>
+                <div class="apple-glass-card rounded-2xl p-3.5">
+                    <div class="text-[11px] text-sky-200 font-bold">دیتن (Visibility)</div>
+                    <div id="aw-detail-visibility" class="text-base font-black mt-1" dir="ltr">4.5 km</div>
+                    <div id="aw-detail-vis-note" class="text-[10px] text-sky-100/80 mt-0.5">ڕووناهی باشە</div>
+                </div>
+                <div class="apple-glass-card rounded-2xl p-3.5">
+                    <div class="text-[11px] text-sky-200 font-bold">UV Index</div>
+                    <div id="aw-detail-uv" class="text-base font-black mt-1" dir="ltr">2</div>
+                    <div id="aw-detail-clouds" class="text-[10px] text-sky-100/80 mt-0.5">عەور: 75%</div>
+                </div>
+                <div class="apple-glass-card rounded-2xl p-3.5">
+                    <div class="text-[11px] text-sky-200 font-bold">فشار و باران</div>
+                    <div id="aw-detail-pressure" class="text-base font-black mt-1" dir="ltr">1018 hPa</div>
+                    <div id="aw-detail-precip" class="text-[10px] text-sky-100/80 mt-0.5" dir="ltr">1.2 mm</div>
+                    <div id="aw-detail-snowfall" class="text-[10px] text-sky-300 mt-0.5" dir="ltr">بەفر: 0.4 cm</div>
+                </div>
+                <div class="apple-glass-card rounded-2xl p-3.5">
+                    <div class="text-[11px] text-sky-200 font-bold">ڕۆژهەلات و ئاڤابوون</div>
+                    <div id="aw-detail-sunrise" class="text-xs font-black mt-1" dir="ltr">07:06 AM</div>
+                    <div id="aw-detail-sunset" class="text-xs font-black text-amber-300 mt-0.5" dir="ltr">04:55 PM</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Digital Library Section -->
+        <section id="section-library" class="hidden editorial-card rounded-3xl p-5 sm:p-8 space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-blue-100 pb-4">
+                <div>
+                    <h2 class="text-xl sm:text-2xl font-black text-[#04255c]">پەرتووکخانەیا دیجیتاڵی یا زانستی و زانکۆیێ</h2>
+                    <p class="text-xs font-bold text-slate-500 mt-1">کۆلیژا یاسا و زانستێن سیاسی • پەرتووکێن بەرنامەیێ خواندنێ ب لاپەڕە، PDF و سەرچاوێن بەحسان</p>
+                </div>
+                <button onclick="switchSection('all')" class="px-3.5 py-1.5 rounded-full text-xs font-black bg-[#04255c] text-white">← سەرەکی</button>
+            </div>
+
+            <!-- SciSpace Academic Research & Thesis Assistant Card -->
+            <div class="rounded-3xl bg-gradient-to-l from-[#031d49] via-[#1e1b4b] to-[#312e81] p-5 sm:p-6 text-white shadow-lg border border-indigo-400/25 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 text-right">
+                        <div class="w-12 h-12 rounded-2xl bg-indigo-500/30 border border-indigo-300/30 flex items-center justify-center text-2xl text-sky-300 shrink-0">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="px-2.5 py-0.5 rounded-md bg-sky-400/25 text-sky-200 text-[10px] font-black">SciSpace AI • یاریدەدەرێ بەحس و ڤەکۆلینان</span>
+                            </div>
+                            <h3 class="text-base sm:text-lg font-black text-white mt-0.5">پلاتفۆرما ئەکادیمی یا SciSpace بۆ نڤیسینا بەحس، سەرچاوە و ژێدەران</h3>
+                        </div>
+                    </div>
+                    <a href="https://scispace.com/chat/01a272b3-e6d6-7e70-8827-19ee021fbd4b" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-sky-400 hover:bg-sky-300 text-[#031d49] text-xs font-black shadow-md transition flex items-center gap-1.5 shrink-0">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> ڤەکرنا SciSpace Chat ڕاستەوخۆ
+                    </a>
+                </div>
+
+                <p class="text-xs sm:text-sm text-indigo-100/90 leading-relaxed text-right">
+                    ئەڤ پلاتفۆرمە تایبەتە بۆ قوتابیێن زانکۆیێ و ڤەکۆلەران؛ دشیێ ب ڕێکا وێ پتر ژ ٢٨٠ ملیۆن پەرتووک و ڤەکۆلینێن زانستی (PDF) بخوینی، کورت بکەی، سەرچاوە (Citation) بۆ بەحسێ خۆ یێ دەرچوونێ پەیدا بکەی و پرسیاران ژێ بکەی.
+                </p>
+
+                <form onsubmit="openSciSpaceSearch(event)" class="flex flex-col sm:flex-row gap-2">
+                    <input id="scispace-query-input" type="text" placeholder="ناڤونیشانێ بەحسێ خۆ بنڤیسە (نموونە: Diplomatic Immunity, Constitutional Law, پارادبلۆماسی)..." class="flex-1 px-4 py-2.5 rounded-xl bg-white text-slate-900 text-xs sm:text-sm font-bold focus:outline-none">
+                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-black transition flex items-center justify-center gap-1.5 shrink-0">
+                        <i class="fa-solid fa-magnifying-glass"></i> لێگەڕیان د SciSpace دا
+                    </button>
+                </form>
+            </div>
+
+            <div id="library-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-5"></div>
+        </section>
+
+        <!-- AI Chat & Translator Section -->
+        <section id="section-ai" class="hidden editorial-card rounded-3xl p-5 sm:p-8 space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-blue-100 pb-4">
+                <div>
+                    <h2 class="text-xl sm:text-2xl font-black text-[#04255c]">وەرگێڕا AI و چاتێ زیرەک یێ ڕاستەوخۆ</h2>
+                    <p class="text-xs font-bold text-slate-500 mt-0.5">وەرگێڕانا دروست بۆ بادینی، سۆرانی و زمانێن جیهانی + چاتێ زیرەک یێ NEW AI</p>
+                </div>
+                <button onclick="switchSection('all')" class="px-3.5 py-1.5 rounded-full text-xs font-black bg-[#04255c] text-white">← سەرەکی</button>
+            </div>
+
+            <div class="rounded-2xl border border-amber-200 bg-amber-50 p-4 space-y-2">
+                <label for="gemini-api-key" class="block text-xs font-black text-amber-950">کلیلیدێ API یا Gemini</label>
+                <div class="flex flex-wrap gap-2">
+                    <input id="gemini-api-key" type="password" autocomplete="off" spellcheck="false" placeholder="API key ل ڤێرە بنڤیسە" class="min-w-[220px] flex-1 px-3 py-2 rounded-xl bg-white border border-amber-300 text-slate-900 text-xs font-bold">
+                    <button type="button" onclick="saveGeminiApiKey()" class="px-4 py-2 rounded-xl bg-amber-700 hover:bg-amber-800 text-white text-xs font-black">بەکارئینان</button>
+                    <button type="button" onclick="clearGeminiApiKey()" class="px-4 py-2 rounded-xl bg-white hover:bg-amber-100 border border-amber-300 text-amber-950 text-xs font-black">پاککرن</button>
+                </div>
+                <p id="gemini-api-key-status" role="status" class="text-[11px] font-bold text-amber-950">کلیلیدێ Gemini بنڤیسە بۆ چالاککرنا AI. کلیلید د فایلێ HTML دا ناهێتە تۆمارکرن.</p>
+                <p class="text-[10px] font-medium text-amber-900">کلیلید تەنێ د بیرێ دەمکاتی یا ئەڤ پەڕەیێ دا دەمینیت و ڕاستەوخۆ دهێتە هنارتن بۆ Gemini.</p>
+            </div>
+
+            <!-- Dedicated Multi-Language AI Translator Card -->
+            <div class="rounded-3xl bg-gradient-to-br from-slate-50 to-blue-50/60 border border-blue-200 p-4 sm:p-6 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="px-3 py-1 rounded-full bg-[#0657e4] text-white text-xs font-black flex items-center gap-1.5">
+                        <i class="fa-solid fa-language"></i> وەرگێڕێ زیرەک (AI Translator)
+                    </span>
+                    <div class="flex flex-wrap items-center gap-2 text-xs font-extrabold">
+                        <select id="tr-source-lang" aria-label="زمانێ دەقێ" class="px-3 py-1.5 rounded-xl bg-white border border-slate-300 text-[#04255c] focus:outline-none">
+                            <option value="auto">دیارکرنا خۆکار (Auto)</option>
+                            <option value="Kurdish Badini (کوردیا بادینی)">کوردی (بادینی)</option>
+                            <option value="Kurdish Sorani (کوردیی سۆرانی)">کوردی (سۆرانی)</option>
+                            <option value="Arabic (العربية)">عەرەبی (العربية)</option>
+                            <option value="English">ئینگلیزی (English)</option>
+                            <option value="Turkish (Türkçe)">تورکی (Türkçe)</option>
+                            <option value="French (Français)">فەرەنسی (Français)</option>
+                            <option value="Persian (فارسی)">فارسی (فارسی)</option>
+                            <option value="German (Deutsch)">ئەلمانی (Deutsch)</option>
+                        </select>
+                        <button type="button" onclick="swapTranslatorLanguages()" title="گوهۆڕینا زمانان" class="w-8 h-8 rounded-xl bg-white hover:bg-blue-100 border border-slate-300 text-[#0657e4] flex items-center justify-center transition">
+                            <i class="fa-solid fa-arrow-right-arrow-left"></i>
+                        </button>
+                        <select id="tr-target-lang" aria-label="وەرگێڕان بۆ زمانێ" class="px-3 py-1.5 rounded-xl bg-[#04255c] text-white border border-[#04255c] focus:outline-none">
+                            <option value="Kurdish Badini (کوردیا بادینی)">بۆ کوردی (بادینی)</option>
+                            <option value="Kurdish Sorani (کوردیی سۆرانی)">بۆ کوردی (سۆرانی)</option>
+                            <option value="Arabic (العربية)">بۆ عەرەبی (العربية)</option>
+                            <option value="English">بۆ ئینگلیزی (English)</option>
+                            <option value="Turkish (Türkçe)">بۆ تورکی (Türkçe)</option>
+                            <option value="French (Français)">بۆ فەرەنسی (Français)</option>
+                            <option value="Persian (فارسی)">بۆ فارسی (فارسی)</option>
+                            <option value="German (Deutsch)">بۆ ئەلمانی (Deutsch)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="space-y-2">
+                        <textarea id="tr-input-text" rows="4" placeholder="دەقێ خۆ ل ڤێرە بنڤیسە یان پەیست بکە دا ب دروستی بهێتە وەرگێڕان..." class="w-full p-3.5 rounded-2xl bg-white border border-slate-300 text-slate-900 text-xs sm:text-sm font-medium leading-relaxed focus:outline-none focus:border-[#0657e4]"></textarea>
+                        <div class="flex items-center justify-between gap-2">
+                            <button type="button" onclick="document.getElementById('tr-input-text').value=''; document.getElementById('tr-output-text').textContent='وەرگێڕان دێ ل ڤێرە دیار بیت...';" class="px-3 py-1.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-extrabold transition">پاقژکرن</button>
+                            <button type="button" id="tr-submit-btn" onclick="handleAiTranslate()" class="px-5 py-2 rounded-xl bg-[#0657e4] hover:bg-[#04255c] text-white text-xs font-black shadow transition flex items-center gap-1.5">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i> وەرگێڕانا دروست بکە
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2 flex flex-col justify-between">
+                        <div id="tr-output-text" class="w-full min-h-[116px] p-3.5 rounded-2xl bg-white border border-blue-200 text-[#04255c] text-xs sm:text-sm font-bold leading-relaxed whitespace-pre-line">وەرگێڕان دێ ل ڤێرە دیار بیت...</div>
+                        <div class="flex items-center justify-end gap-2">
+                            <button type="button" onclick="speakTranslatedText()" class="px-3 py-1.5 rounded-xl bg-sky-100 hover:bg-sky-200 text-[#04255c] text-xs font-black transition flex items-center gap-1">
+                                <i class="fa-solid fa-volume-high text-[#0657e4]"></i> خویندنا دەنگی
+                            </button>
+                            <button type="button" id="tr-copy-btn" onclick="copyTranslatedText()" class="px-3 py-1.5 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-900 text-xs font-black transition flex items-center gap-1">
+                                <i class="fa-solid fa-copy"></i> کۆپیکرن
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Intelligent AI Chat Box -->
+            <div class="space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="ava-section-bar text-sm sm:text-base font-black text-[#04255c]">چاتێ زیرەک یێ NEW AI (بەرسڤێن دروست و پاراو)</span>
+                    <div class="flex flex-wrap gap-1.5 text-[11px] font-extrabold">
+                        <button type="button" onclick="sendQuickAiPrompt('پوختەیەکێ ل سەر پەیوەندیێن هەولێر و بەغدا بدە')" class="px-2.5 py-1 rounded-lg bg-purple-50 hover:bg-purple-100 text-purple-800 border border-purple-200 transition">هەولێر و بەغدا</button>
+                        <button type="button" onclick="sendQuickAiPrompt('جوداهی د ناڤبەرا دبلۆماسیەت و کونسولگەریێ دا چییە؟')" class="px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-[#0657e4] border border-blue-200 transition">پرسیارا زانکۆیێ</button>
+                        <button type="button" onclick="clearAiChatHistory()" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-rose-100 text-slate-600 hover:text-rose-700 transition">پاقژکرنا چاتی</button>
+                    </div>
+                </div>
+
+                <div id="ai-chat-box" class="bg-slate-50 border border-purple-100 rounded-2xl p-4 h-80 overflow-y-auto space-y-3 text-xs sm:text-sm">
+                    <div class="bg-blue-50 border-r-4 border-[#0657e4] p-3.5 rounded-xl text-[#04255c] leading-relaxed">
+                        <strong>سڵاڤ و ب خێر هاتی بۆ NEW AI!</strong><br>
+                        ئەز یاریدەدەرێ تە یێ زیرەکم؛ دشیێ ب کوردیا بادینی، سۆرانی، عەرەبی یان ئینگلیزی هەر پرسیارەکا زانستی، زانکۆیی، نووچە یان گشتی ژ من بکەی دا ب شێوەیەکێ ڕاست و پاراو بەرسڤا تە بدەم.
+                    </div>
+                </div>
+
+                <form onsubmit="handleAiChat(event)" class="flex gap-2">
+                    <input id="ai-user-input" type="text" required placeholder="پرسیارا خۆ ل ڤێرە بنڤیسە (نموونە: بۆ من شڕۆڤە بکە پارادبلۆماسی چییە؟)..." class="flex-1 px-4 py-3 rounded-2xl bg-white border border-purple-200 text-slate-900 text-xs sm:text-sm font-medium focus:outline-none focus:border-purple-600">
+                    <button type="submit" id="ai-chat-send-btn" class="px-5 py-3 rounded-2xl bg-purple-700 hover:bg-purple-800 text-white font-black text-xs sm:text-sm transition flex items-center gap-1.5 shrink-0">
+                        <i class="fa-solid fa-paper-plane"></i> هنارتن
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Interactive Map Section -->
+        <section id="section-map" class="hidden editorial-card rounded-3xl p-5 sm:p-8 space-y-6">
+            <div class="flex items-center justify-between border-b border-blue-100 pb-4">
+                <h2 class="text-xl sm:text-2xl font-black text-[#04255c]">نەخشەیا کوردستانێ</h2>
+                <button onclick="switchSection('all')" class="px-3.5 py-1.5 rounded-full text-xs font-black bg-[#04255c] text-white">← سەرەکی</button>
+            </div>
+            <div id="map-quick-cities" class="flex flex-wrap gap-2"></div>
+            <div id="world-leaflet-map" class="border border-blue-200"></div>
+        </section>
+    </main>
+
+    <!-- FULL ARTICLE MODAL -->
+    <div id="news-modal" class="hidden fixed inset-0 z-[90] bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200">
+            <div class="relative aspect-video bg-slate-900">
+                <img id="modal-news-img" src="" alt="" class="w-full h-full object-cover">
+                <button type="button" onclick="closeNewsModal()" class="absolute top-3 left-3 w-9 h-9 rounded-full bg-slate-950/80 text-white flex items-center justify-center hover:bg-rose-600 transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <span id="modal-news-cat" class="absolute bottom-3 right-3 px-3 py-1 rounded-lg bg-[#0657e4] text-white text-xs font-black"></span>
+            </div>
+            <div class="p-6 space-y-4 text-right">
+                <div class="flex items-center justify-between text-xs font-bold text-slate-500">
+                    <span id="modal-news-person" class="text-[#0657e4] font-black"></span>
+                    <span id="modal-news-date"></span>
+                </div>
+                <h3 id="modal-news-title" class="text-lg sm:text-2xl font-black text-[#04255c] leading-snug"></h3>
+                <p id="modal-news-content" class="text-sm sm:text-base text-slate-800 leading-loose whitespace-pre-line"></p>
+                <div class="pt-4 border-t border-slate-100 flex justify-end">
+                    <button type="button" onclick="closeNewsModal()" class="px-5 py-2 rounded-xl bg-[#04255c] text-white text-xs font-black">داخستن</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- INTERACTIVE BOOK READER MODAL -->
+    <div id="book-reader-modal" class="hidden fixed inset-0 z-[95] bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
+        <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[92vh] flex flex-col overflow-hidden shadow-2xl border border-slate-200">
+            <!-- Reader Header -->
+            <div id="book-reader-header" class="bg-gradient-to-l from-[#031d49] to-[#0657e4] text-white px-5 py-4 flex items-center justify-between gap-3 shrink-0">
+                <div class="text-right space-y-0.5">
+                    <div id="reader-book-meta" class="text-[11px] font-bold text-sky-200">کۆلیژا یاسا و زانستێن سیاسی</div>
+                    <h3 id="reader-book-title" class="text-base sm:text-xl font-black">ناڤێ پەرتووکێ</h3>
+                </div>
+                <button type="button" onclick="closeBookModal()" class="w-9 h-9 rounded-full bg-white/15 hover:bg-rose-600 text-white flex items-center justify-center transition shrink-0">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Page Selector Strip -->
+            <div class="bg-slate-100 border-b border-slate-200 px-4 py-2.5 flex items-center justify-between gap-2 shrink-0">
+                <div class="flex items-center gap-2 overflow-x-auto" id="reader-page-tabs"></div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                    <button type="button" id="reader-mode-text-btn" onclick="setReaderMode('text')" class="px-3 py-1.5 rounded-xl bg-[#0657e4] text-white text-xs font-black transition">
+                        <i class="fa-solid fa-align-right mx-1"></i> دەق و لاپەڕە
+                    </button>
+                    <button type="button" id="reader-mode-pdf-btn" onclick="setReaderMode('pdf')" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-black transition flex items-center gap-1 shadow-sm">
+                        <i class="fa-solid fa-print"></i> پێشاندانا چاپی
+                    </button>
+                    <button type="button" onclick="downloadCurrentBookPdf()" title="ڤەکرنا پێشاندانا چاپی و پاراستن وەک PDF" class="px-3 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-black transition flex items-center gap-1 shadow-sm">
+                        <i class="fa-solid fa-print"></i> چاپ / PDF
+                    </button>
+                </div>
+            </div>
+
+            <!-- Page Content Body (Text & Rich Book Pages) -->
+            <div id="reader-text-view" class="p-5 sm:p-7 overflow-y-auto flex-1 space-y-4 text-right bg-[#fcfdff]">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+                    <span id="reader-page-badge" class="px-3 py-1 rounded-lg bg-blue-50 text-[#0657e4] text-xs font-black">لاپەڕە ١</span>
+                    <span id="reader-page-subtitle" class="text-xs sm:text-sm font-black text-[#04255c]">پێشەکی</span>
+                </div>
+                <div id="reader-page-text" class="text-sm sm:text-base text-slate-800 leading-[2.15] whitespace-pre-line font-medium"></div>
+            </div>
+
+            <!-- Printable HTML preview for the included excerpt sections -->
+            <div id="reader-pdf-view" class="hidden flex-1 flex flex-col bg-slate-800 overflow-hidden">
+                <div class="bg-slate-900 text-sky-200 px-4 py-2 text-[11px] font-bold flex items-center justify-between">
+                    <span><i class="fa-solid fa-print text-rose-400 mx-1"></i> پێشاندانا چاپی یا کورتەبەشێن بەردەست</span>
+                    <button type="button" onclick="downloadCurrentBookPdf()" class="px-2.5 py-1 rounded-lg bg-rose-600 text-white font-black text-[11px]">چاپکرن / پاراستن وەک PDF</button>
+                </div>
+                <iframe id="reader-pdf-iframe" class="w-full flex-1 min-h-[62vh] bg-white" title="پێشاندانا چاپی یا پەرتووکێ"></iframe>
+            </div>
+
+            <!-- Footer Page Navigation -->
+            <div class="bg-slate-100 border-t border-slate-200 px-5 py-3 flex items-center justify-between gap-3 shrink-0">
+                <button type="button" id="reader-prev-btn" onclick="navigateBookPage(-1)" class="px-4 py-2 rounded-xl bg-white hover:bg-blue-50 disabled:opacity-40 text-[#04255c] text-xs font-black border border-slate-200 transition">
+                    → لاپەڕا بەری نوکە
+                </button>
+                <span id="reader-page-counter" class="text-xs font-black text-slate-600">1 / 6 بەش</span>
+                <button type="button" id="reader-next-btn" onclick="navigateBookPage(1)" class="px-4 py-2 rounded-xl bg-[#0657e4] hover:bg-[#04255c] disabled:opacity-40 text-white text-xs font-black transition">
+                    لاپەڕا بهێت ←
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. FOOTER -->
+    <footer class="bg-[#031d49] text-white border-t border-white/10 mt-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+            <div class="text-right space-y-1">
+                <div class="text-base font-black tracking-tight">NEW News • پلاتفۆرما میدیایی و زانستی</div>
+                <p class="text-sky-200/80">پەخشێ ڕاستەوخۆ، نووچەیێن کوردستان و جیهانێ، سەقا، بازاڕ و پەرتووکخانەیا دیجیتاڵی یا زانکۆیێ.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 font-extrabold">
+                <button type="button" onclick="switchSection('all')" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 transition">سەرەکی</button>
+                <button type="button" onclick="switchSection('live')" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 transition">پەخشێ ڕاستەوخۆ</button>
+                <button type="button" onclick="switchSection('library')" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 transition">پەرتووکخانە</button>
+                <button type="button" onclick="switchSection('weather')" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 transition">سەقا</button>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Verified Wikimedia photo assets for news cards
+        const REAL_PHOTOS = {
+            ava_diplomacy: "https://commons.wikimedia.org/wiki/Special:FilePath/Secretary%20Rubio%20Meets%20with%20Iraqi%20Kurdistan%20Region%20Prime%20Minister%20(54540220126).jpg?width=1280",
+            ava_hormuz: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/USS_Abraham_Lincoln_%28CVN_72%29_transits_the_Strait_of_Hormuz.jpg/1280px-USS_Abraham_Lincoln_%28CVN_72%29_transits_the_Strait_of_Hormuz.jpg",
+            ava_whitehouse: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/White_House_Press_Briefing_Room.jpg/1280px-White_House_Press_Briefing_Room.jpg",
+            ava_summit: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/G20_leaders_summit_family_photo.jpg/1280px-G20_leaders_summit_family_photo.jpg",
+            ava_erbil: "https://commons.wikimedia.org/wiki/Special:FilePath/Citadel%20of%20Hewl%C3%AAr%20(Erbil),%20Iraqi%20Kurdistan.jpg?width=1280"
+        };
+
+        // Textbook excerpts grouped by referenced page ranges; complete PDFs are not bundled
+        const universityBooks = [
+            {
+                id: 'book-diplomacy',
+                title: 'پەیوەندیێن نیڤدەولەتی و دبلۆماسی (العلاقات الدبلوماسية والقنصلية)',
+                author: 'بەرهەڤکرن: محمد هادی عبدالله • ٢٠٢٦',
+                category: 'پەیوەندیێن نیڤدەولەتی',
+                color: 'from-blue-700 via-indigo-800 to-slate-950',
+                summary: 'کورتەیەکا زانستی ب ٦ کورتەبەشان ل سەر مێژوویا دبلۆماسیەتێ ژ چاخێن دێرین (یۆنانی، ڕۆمانی، بیزەنتی، ئیتالی، ئیسلامی)، کۆنگرەیێ ڤییەننا (١٨١٥)، دبلۆماسیەتا هەڤچەرخ ژ ١٩١٤ تا نوکە، چەمک و جوداهی دگەل دانوستاندن، سیاسەتا دەرڤە، ستراتیژیەت و جەنگ، جۆرێن دبلۆماسیەتێ (پارادبلۆماسی، پەرلەمانی، دیجیتاڵی، لوتکە) و تایبەتمەندیێن سەرۆک، وەزیرێ دەرڤە و بالیۆزان.',
+                pages: [
+                    {
+                        pageNum: 'لاپەڕە ١ - ٤',
+                        subtitle: 'بەرگ، پێناسەیا گشتی و ناڤەڕۆکا پەرتووکێ',
+                        text: `العلاقات الدبلوماسية والقنصلية
+• تعزيز التعاون بين الدول (بهێزکرنا هەڤکاریێ د ناڤبەرا دەولەتان دا)
+• خدمات قنصلية وحماية للمواطنين (خزمەتگوزاریێن کونسولی و پاراستنا هاوولاتیان)
+
+جوداهیا سەرەکی د ناڤبەرا کارێ دبلۆماسی و کارێ کونسولی دا:
+١. دبلۆماسیەت (الدبلوماسية): نوینەراتیکرنا سیاسی یا دەولەتێ ل دەرڤە، ڕێکخستنا دانوستاندن، دیالۆگ، واژۆکرنا پەیماننامەیان و پاراستنا بەرژەوەندیێن بلند یێن دەولەتێ د ناڤبەرا حکومەت و ڕێکخراوێن نیڤدەولەتی دا.
+٢. کونسولگەری (القنصلية): خزمەتکرن و پاراستنا مافێن هاوولاتیان ل دەرڤەی وەلاتی، پێشکێشکرنا پاسپۆرت و ڤیزایان، ڕێکخستنا کاروبارێن بازرگانی، کەلتووری، دادوەری و تۆمارکرنا بارێ شارستانی یێ هاوولاتیێن خۆ ل دەولەتێن بیانی.
+
+ناڤەڕۆکا پەرتووکێ (٦٨ لاپەڕە):
+• پێشەکی (لاپەڕە ٥)
+• پشکا ئێکێ: ڕەهەندێن مێژوویی یێن دبلۆماسیەتێ (لاپەڕە ٨ - ٢٠)
+• پشکا دووێ: چەمک و پێناسەیێن دبلۆماسیەتێ و جوداهیا وێ دگەل دانوستاندن، سیاسەتا دەرڤە، ستراتیژیەت و جەنگی (لاپەڕە ٢١ - ٣٢)
+• پشکا سێیێ: جۆرێن دبلۆماسیەتێ و فاکتەرێن پێشکەفتنا وێ (لاپەڕە ٣٣ - ٤٨)
+• پشکا چارێ: دبلۆماتکار، تایبەتمەندیێن وی و کەسایەتیێن دبلۆماتکار ل دویڤ یاسایا نیڤدەولەتی (لاپەڕە ٤٩ - ٦٨)`
+                    },
+                    {
+                        pageNum: 'لاپەڕە ٥ - ١٢',
+                        subtitle: 'پێشەکی و دبلۆماسیەت ل چاخێن دێرین (یۆنانی و ڕۆمانی)',
+                        text: `پێشەکی (لاپەڕە ٥):
+د مێژوویا مرۆڤایەتیێ دا و هەر ژ دەستپێکا دروستبوونا کۆمەڵگەهێن سەرەتایی، پێدڤییا پەیوەندی و لێکتێگەهشتنێ د ناڤبەرا گەل و دەستهەلاتان دا وەک پێدڤییەکا سەرەکی دەرکەفتییە. دبلۆماسیەت وەک هونەر و زانستێ بڕێڤەبرنا پەیوەندیێن نیڤدەولەتی ب ڕێکێن ئاشتییانە، ڕۆلەکی یەکلاکەر گێڕایە د پاراستنا ئاشتیێ و چارەسەرکرنا ناکۆکیان دا.
+
+پشکا ئێکێ: دبلۆماسیەت ل چاخێن دێرین دا (لاپەڕە ٨ - ١٢):
+١. دبلۆماسیەت ل سەردەمێ یۆنانییان دا:
+شارستانیەتا یۆنانی ژ دەولەت-باژێرێن سەربەخۆ پێکدهات (وەک ئەسینا و سپارتا). کارێ دبلۆماسی د سێ قۆناغان دا گەشە کر:
+• قۆناغا گازیکەران (المنادين): قۆناغا سەرەتایی بوو کو پەیامبەر د ژێر پاراستنا خوداوەند (هۆرمس) دا پەیامێن ئاشتیێ دگەهاندن و دەستدرێژیکرن ل سەر وان تاوانەکا مەزن بوو.
+• قۆناغا ئاخفتنکەران و وتاربێژان (الخطباء): ل سەدێ شەشێ بەری زایینێ، دەولەت-شارێن یۆنانی باشترین وتاربێژ، فەیلەسوف و پارێزەر وەک نوینەر هەلدبژارتن دا کو ب ڕێکا بەلگە و هونەرێ ئاخفتنێ باوەریێ ب لایەنێ بەرامبەر بینن.
+• قۆناغا دارشتنا بنەمایێن هزری: د ڤێ قۆناغێ دا رێکخستنا سلکێ دبلۆماسی و تایبەتمەندیکرنا کارێ نوینەران هاتە پێش.
+
+٢. دبلۆماسیەت ل سەردەمێ ڕۆمانیان دا:
+ڕۆمانیان زێدەتر پشت ب هێزا سەربازی دبەست بۆ سەپاندنا ئیرادەیا خۆ، لێ د هەمان دەم دا گرنگییەکا مەزن ب یاسایا نیڤدەولەتی، رێککەفتننامەیان و ڕێزگرتن ل پیرۆزییا نوینەرێن بیانی ددا. ل ڕۆما دەزگەهەکێ تایبەت هەبوو ب ناڤێ (فێتیالیس - Fetiales) کو بەرپرس بوو ژ ڕاگەهاندنا جەنگی و گرێدانا پەیمانێن ئاشتیێ ب شێوەیەکێ یاسایی و ئایینی.`
+                    },
+                    {
+                        pageNum: 'لاپەڕە ١٣ - ٢٠',
+                        subtitle: 'دبلۆماسیەتا بیزەنتی، ئیتالی، ئیسلامی و کۆنگرەیێ ڤییەننا (١٨١٥)',
+                        text: `٣. دبلۆماسیەت ل ئیمپراتۆریەتا بیزەنتی (لاپەڕە ١٣):
+پشتی کەفتنا ڕۆما، ئیمپراتۆریەتا بیزەنتی دبلۆماسیەت وەک ئامرازەکێ هزری و سیاسی بکارئینا بۆ پاراستنا سنوورێن خۆ. بیزەنتییان هونەرێ دانوستاندنێ، کۆمکرنا زانیاریان، دروستکرنا هەڤپەیمانیان و بکارئینانا دیاری و مەراسیمێن شاهانە پێشئێخست دا کو دوژمنێن خۆ بێی شەڕ لاواز بکەن.
+
+٤. دبلۆماسیەت ل ویلایەتێن ئیتالیا (لاپەڕە ١٤):
+ل سەدێ چاردێ و پازدێ، ویلایەتێن ئیتالیا (ڤینیسیا، میلانۆ، فلۆرەنسا، جەنەوا) د ناڤ هەڤڕکیەکا بەردەوام دا بوون. بۆ ئێکەمجار د مێژوویا مرۆڤایەتیێ دا ل ساڵا ١٤٥٥ ل میلانۆ (باڵیۆزخانەیێن هەمیشەیی - Permanent Embassies) هاتنە دامەزراندن و تۆڕەکا بەرفرەهـ یا ڕاپۆرتێن دبلۆماسی هاتە دروستکرن.
+
+٥. دبلۆماسیەت ل سەردەمێ ئیسلامی دا (لاپەڕە ١٥ - ١٧):
+ل سەردەمێ پێغەمبەرێ ئیسلامێ (س.خ) و خەلیفەیێن ڕاشدین، دبلۆماسیەت ب شێوەیەکی ئاشتییانە و ڕێزگرتن ل پەیمانان هاتە بکارئینان؛ پەیام و شاند بۆ پاشایێن حەبەشە (نەجاشی)، میسر (موقەوقیس)، فارس (کیسرا) و ڕۆم (هەرەقل) هاتنە هنارتن و پارێزبەندیا تەمام بۆ شاندێن بیانی هاتە مسۆگەرکرن.
+
+٦. کۆنگرەیێ ڤییەننا ساڵا ١٨١٥ (لاپەڕە ١٨ - ٢٠):
+پشتی شەڕێن ناپلیۆنی، کۆنگرەیێ ڤییەننا بوو خاڵا وەرچەرخانێ د دبلۆماسیەتا جیهانی دا:
+• دبلۆماسیەت بوو پیشەیەکا سەربەخۆ و پسپۆری.
+• پلەبەندیا نوینەرێن دبلۆماسی (بالیۆز، وەزیرێ ڕێپێدای، کاربەڕێکەر) هاتە دیارکرن.
+• بنەمایێ پارێزبەندی و ئیمتیازاتێن دبلۆماسی هاتە چەسپاندن.`
+                    },
+                    {
+                        pageNum: 'لاپەڕە ٢١ - ٣٢',
+                        subtitle: 'پشکا دووێ: چەمک، پێناسە و جوداهی دگەل دانوستاندن، سیاسەتا دەرڤە و جەنگ',
+                        text: `١. دبلۆماسیەتا هەڤچەرخ ژ ١٩١٤ تا نوکە (لاپەڕە ٢١ - ٢٣):
+پشتی جەنگێ جیهانی یێ ئێکێ و راگەهاندنا ١٤ خالێن سەرۆکێ ئەمریکا (ودڕۆ ولسۆن) کو تێدا داخوازا نەهێلانا پەیمانێن نهێنی کر، دبلۆماسیەتا نهێنی پاشڤە چوو و دبلۆماسیەتا ئاشکرا، دبلۆماسیەتا لوتکە (Summit Diplomacy)، دبلۆماسیەتا ڕێکخراوێن نیڤدەولەتی، دبلۆماسیەتا گەلەری (Public Diplomacy) و دبلۆماسیەتا دیجیتاڵی دەرکەفتن.
+
+٢. پێناسەیا دبلۆماسیەتێ (لاپەڕە ٢٤ - ٢٦):
+• ڕەهەندێ زمانەوانی: ژ پەیڤا یۆنانی (Diploma) هاتییە ب ڕامانا بەڵگەنامەیا لۆلکری و مۆرکری کو ماف و ئیمتیازات ددانە هەڵگرێ وێ.
+• هارۆلد نیکلسۆن: دبلۆماسیەت بڕێڤەبرنا پەیوەندیێن نیڤدەولەتی یە ب ڕێکا دانوستاندنێ.
+• ئێرنست ساتۆ: بکارئینانا زیرەکی و لێهاتووییێ یە د بڕێڤەبرنا پەیوەندیێن فەرمی دا د ناڤبەرا حکومەتێن دەولەتێن سەربەخۆ دا.
+
+٣. جوداهی د ناڤبەرا دبلۆماسیەتێ و چەمکێن نێزیک دا (لاپەڕە ٢٧ - ٣٢):
+• دبلۆماسیەت و دانوستاندن (Negotiation): دانوستاندن ئێک ژ ئامراز و میتۆدێن دبلۆماسیەتێ یە، لێ دبلۆماسیەت بەرفرەهترە و نوینەراتیکرن، چاڤدێریکرن، کۆمکرنا زانیاریان و پاراستنا بەرژەوەندیێن دەولەتێ ژی بخۆڤە دگریت.
+• دبلۆماسیەت و سیاسەتا دەرڤە (Foreign Policy): سیاسەتا دەرڤە بریتییە ژ ئارمانج و بڕیارێن ستراتیژی یێن دەولەتێ، لێ دبلۆماسیەت ئەو ئامراز و میکانیزمە یە کو وان بڕیاران جێبەجێ دکەت.
+• دبلۆماسیەت و ستراتیژیەت: ستراتیژیەت نەخشەڕێکا درێژخایەنە و دبلۆماسیەت جێبەجێکارێ وێ یە ب ئاشتییانە.
+• دبلۆماسیەت و جەنگ: خاڵا دەستپێکا جەنگی و دوماهیا وی هەر دبلۆماسیەتە؛ د دەمێ شەڕی دا دبلۆماسیەت بۆ ئاگربەست، گوهۆڕینا دیلان و پاراستنا سڤیلان کار دکەت.`
+                    },
+                    {
+                        pageNum: 'لاپەڕە ٣٣ - ٤٨',
+                        subtitle: 'پشکا سێیێ: جۆرێن دبلۆماسیەتێ، پارادبلۆماسی و فاکتەرێن پێشکەفتنێ',
+                        text: `جۆرێن سەرەکی یێن دبلۆماسیەتێ (لاپەڕە ٣٣ - ٤٢):
+١. دبلۆماسیەتا دەولەتی (تەقلیدی): پشتی پەیمانا وێستفالیا (١٦٤٨) و ڕێککەفتننامەیێن ڤییەننا یێن پەیوەندیێن دبلۆماسی (١٩٦١) و کونسولی (١٩٦٣) هاتییە ڕێکخستن.
+٢. دبلۆماسیەتا ڕێکخراوێن نیڤدەولەتی: وەک نەتەوەیێن ئێکگرتی (UN)، ئێکەتیا ئۆرۆپا و کۆمکارا عەرەبی.
+٣. دبلۆماسیەتا پەرلەمانی: ل سەر ئاستێ ناوخۆیی (لیژنەیا پەیوەندیێن دەرڤە یا پەرلەمانی) و ل سەر ئاستێ دەرەکی (یەکێتیا پەرلەمانێن جیهانی و شاندێن پەرلەمانی).
+٤. دبلۆماسیەتا ئاشکرا، دوولایەن (Bilateral) و فرەلایەن (Multilateral): کۆنفرانس و کۆمبوونێن نیڤدەولەتی.
+٥. پارادبلۆماسی (Paradiplomacy - دبلۆماسیەتا تەریب): بریتییە ژ چالاکی و پەیوەندیێن دەرڤە یێن هەرێم و حکومەتێن خۆجێهی د ناڤ دەولەتێن فیدراڵی دا ل ئاستێ سیاسی، ئابووری، بازرگانی و کولتووری، وەک نموونەیا دیار یا هەرێما کوردستانێ (فەرمانگەها پەیوەندیێن دەرڤە و نوینەرایەتیێن حکومەتا هەرێمێ ل جیهانێ)، هەرێما کەتەلۆنیا ل ئیسپانیا و کیوبیک ل کەنەدا.
+
+فاکتەرێن پێشکەفتنا دبلۆماسیەتا هەڤچەرخ (لاپەڕە ٤٣ - ٤٨):
+• زێدەبوونا ژمارا دەولەتان (پتر ژ ١٩٤ دەولەتان) و سەرهلدانا کاراکتەرێن نەدەولەتی (کۆمپانیێن فرەڕەگەز، ڕێکخراوێن جڤاکێ مەدەنی و میدیا).
+• پشت ب هەڤبەستنا نیڤدەولەتی (Interdependency) د پرسێن ئاسایش، ژینگەهـ، وزە و تەندروستی دا.
+• شۆڕشا تەکنەلۆژیا پەیوەندی، ئینفۆرماتیک و ڤەگوهاستنا بلەز.`
+                    },
+                    {
+                        pageNum: 'لاپەڕە ٤٩ - ٦٨',
+                        subtitle: 'پشکا چارێ: تایبەتمەندیێن دبلۆماتکاری، سەرۆکێ دەولەتێ، وەزیرێ دەرڤە و بالیۆز',
+                        text: `١. تایبەتمەندیێن دبلۆماتکارێ سەرکەفتی (لاپەڕە ٤٩ - ٥٦):
+• تایبەتمەندیێن ڕووکەشی: ناڤودەنگێ پاقژ، ڕێکوپێکی، ڕووگەشی، شیکپۆشی و پابەندبوون ب ئێتیکێتا دبلۆماسی.
+• تایبەتمەندیێن جەوهەری و هزری: ڕەوشەنبیریا بەرفرەهـ، پسپۆری د یاسایا نیڤدەولەتی و زانستێن سیاسی دا، زیرەکی و سەبر، زمانپاقژی و زانینا زمانێن زیندی یێن جیهانێ (ئینگلیزی، فەرەنسی، عەرەبی، ئیسپانی، چینی، ڕووسی).
+
+٢. کاراکتەر و کەسایەتیێن دبلۆماتکار ل دویڤ یاسایا نیڤدەولەتی (لاپەڕە ٥٧ - ٦٨):
+• سەرۆکێ دەولەتێ (رئيس الدولة): بلندترین نوینەرێ دەولەتێ یە ل سەر ئاستێ ناوخۆ و دەرڤە؛ ل دەمێ سەردانێن فەرمی بۆ دەرڤە پارێزبەندیا تەمام یا کەسی، دادوەری و دارایی هەیە.
+• وەزیرێ دەرڤە (وزير الخارجية): سەرۆکێ جێبەجێکارێ وەزارەتا دەرڤە و کاراکتەرێ سەرەکی یێ پەیوەندیێن دبلۆماسی یە؛ ئەرکێ وی پێشوازیکرنە ل بالیۆزان، بڕێڤەبرنا دانوستاندنان، واژۆکرنا ڕێککەفتنان و دارشتنا سیاسەتا دەرڤە یە.
+• بالیۆز و ئەندامێن شاندێن دبلۆماسی (السفير والبعثة الدبلوماسية): سەرۆکێن نوینەرایەتیێن هەمیشەیی نە ل دەولەتێن میڤاندار. ل دویڤ ڕێککەفتننامەیا ڤییەننا یا ساڵا ١٩٦١، بارەگایێ باڵیۆزخانێ، بەڵگەنامە و کەسایەتیێن دبلۆماتکاران پارێزبەندی (حەسانە) یا تەمام هەیە و نابیت دەستهەلاتا دەولەتا میڤاندار دەستدرێژیێ بکەتە سەر وان.`
+                    }
+                ]
+            },
+            {
+                id: 'book-ancient-political-thought',
+                title: 'هزرێ سیاسی یێ کەڤن (الفكر السياسي القديم)',
+                author: 'پەیوەندیێن نیڤدەولەتی و زانستێن سیاسی',
+                category: 'فەلسەفە و هزرێ سیاسی',
+                color: 'from-purple-700 via-violet-800 to-slate-950',
+                summary: 'کورتەیەکا فەلسەفی و مێژوویی ب ٥ کورتەبەشان ل سەر گەشەسەندنا هزرێ سیاسی ژ یۆنانا کەڤن (ئەسینا و سپارتا، سوقرات، هیپودام، سۆفستایی، ئەفلاتوون و ئەرەستۆ) و قوتابخانێن پشتی ئەرەستۆی (کەلبی، ئێپیکوری، ڕەواقی) تا هزرڤانێن ڕۆمانی (شیشەڕۆن، سینیکا و پۆلیبیوس).',
+                pages: [
+                    {
+                        pageNum: 'لاپەڕە ١ - ٧',
+                        subtitle: 'پێشەکی، چەمکێ هزرێ سیاسی و جوداهیا وی دگەل مەزهەبێ سیاسی',
+                        text: `الفكر السياسي القديم — پەیوەندیێن نیڤدەولەتی و زانستێن سیاسی
+
+پێشەکی (لاپەڕە ٣ - ٥):
+هزرێ سیاسی یێ کەڤن ئێک ژ گرنگترین قۆناغێن مێژوویا مرۆڤایەتیێ یە، کو تێدا هزرڤان و فەیلەسوفان ب شێوەیەکی فەلسەفی و زانستی هەول دایە تێبگەهن کا دەولەت چەوا دروست بوویە، باشترین سیستەمێ حوکمڕانیێ کیژکە، دادپەروەری چییە و پەیوەندیا د ناڤبەرا تاکی و دەولەتێ دا چەوا یە.
+
+جوداهیا د ناڤبەرا مەزهەبێ سیاسی و هزرێ سیاسی دا (لاپەڕە ٦ - ٧):
+• مەزهەبێ سیاسی (المذهب السياسي): کۆمەکا بیروباوەر و بنەمایێن دیارکری یە کو ئارمانجا وێ گوهۆڕین یان پاراستنا سیستەمەکی سیاسی یە (وەک لیبرالیزم یان سۆسیالیزم).
+• هزرێ سیاسی (الفكر السياسي): گەلەک بەرفرەهترە؛ هەمی وان تیۆر، فەلسەفە، شرۆڤە و بۆچوونان بخۆڤە دگریت کو مرۆڤی د درێژاهیا مێژوویێ دا ل دۆر دەستهەلات، دەولەت، قانوون و ئازادیێ بەرهەم ئیناینە و کارتێکرنا وان ل سەر واقیعێ جڤاکی دیار دکەت.`
+                    },
+                    {
+                        pageNum: 'لاپەڕە ٨ - ٢٢',
+                        subtitle: 'بەشێ ئێکێ: ئەسینا، سپارتا، سوقرات، هیپودام و سۆفستایی',
+                        text: `١. دەولەت-باژێرێ ئەسینا (لاپەڕە ٨ - ١١):
+ئەسینا نموونەیا دیموکراسییا ڕاستەوخۆ بوو ل یۆنانا کەڤن. جڤاکێ ئەسینا ژ سێ تەخان پێکدهات: کۆیلە (کە بێ ماف بوون)، بیانی (میتیک) و وەلاتیێن ئەسینی. دەزگەهێن حوکمڕانیێ ل ئەسینا بریتی بوون ژ:
+• جڤاتا گشتی (Ecclesia): هەمی وەلاتیێن ئەسینی یێن سەر ١٨ ساڵیێ تێدا بەشدار بوون بۆ دەرکرنا یاسا و بڕیارێن شەڕ و ئاشتیێ.
+• جڤاتا ٥٠٠ نوینەران (Boule): ئامادەکرنا پرۆژەیاسایان و جێبەجێکرنا بڕیاران.
+• دادگەهێن جەماوەری (Heliaia): ب ڕێکا تیروپشکێ ژ ناڤ وەلاتیان دهاتنە هەلبژارتن.
+
+٢. دەولەت-باژێرێ سپارتا (لاپەڕە ١٢ - ١٤):
+سپارتا سیستەمەکێ سەربازی و توند هەبوو کو پەروەردە هەمی د خزمەتا لەشکەری دا بوو. سیستەمێ وێ ژ دوو مەلەکان، جڤاتا ڕیهسپییان (٢٨ ئەندام یێن سەر ٦٠ ساڵیێ)، کۆمەلا گشتی (Apella) و پێنج شیرەتمەندان (Ephors) پێکدهات.
+
+٣. سوقرات (٤٦٩ - ٣٩٩ پ.ز) (لاپەڕە ١٥ - ١٧):
+خودانێ میتۆدا (گومان و دەرئینان - التوليد الفكري) بوو. سوقراتی ڕەخنە ل دیموکراسییا بێ سەروبەر یا ئەسینا گرت و جەخت ل سەر فەزیلەت، زانین و حوکمێ زانایان و سەروەریا یاسایی کر. د دوماهیێ دا ب تۆمەتا تێکدانا گەنجان ب ژەهرا شوکرانێ هاتە سێدارەدان.
+
+٤. هیپوداموس (Hippodamus) (لاپەڕە ١٨ - ١٩):
+ئەندازیار و فەیلەسوفێ پلانسازیا باژێڕان بوو؛ جڤاک (پیشەساز، جوتیار، سەرباز)، ئاخ (پیرۆز، گشتی، تایبەت) و قانوون دابەشکرنە سەر سێ پشکان و پشتەڤانیا سیستەمێ تێکەل کر.
+
+٥. سۆفستایی (Sophists) (لاپەڕە ٢٠ - ٢٢):
+وەک پڕۆتاگۆراس، گۆرگیاس و ئەنتیفۆن؛ مرۆڤ و تاکەکەس کرنە پیڤەرێ هەمی تشتان و جوداهی ئێخستە د ناڤبەرا (یاسایا سروشتی) کو وەکهەڤە ل دەڤ هەمی مرۆڤان و (یاسایا دانایی) کو ژ لایێ بهێزان ڤە هاتییە دانان.`
+                    },
+                    {
+                        pageNum: 'لاپەڕە ٢٣ - ٣١',
+                        subtitle: 'بەشێ دووێ: فەلسەفا سیاسی یا ئەفلاتوونی (٤٢٧ - ٣٤٨ پ.ز)',
+                        text: `١. ژیان و ڕەخنەیا ئەفلاتوونی (لاپەڕە ٢٣ - ٢٤):
+ئەفلاتوون قوتابیێ سوقراتی و دامەزرێنەرێ (ئەکادیمیایا ئەسینا) بوو. پشتی شکەستنا ئەسینا ل بەرامبەر سپارتا و سێدارەدانا مامۆستایێ وی سوقراتی، باوەری ب دیموکراسیێ نەما و پەرتووکا ناڤدار یا (کۆمار - The Republic) نڤیسی و بانگەشە بۆ (حوکمێ فەیلەسوفان) کر.
+
+٢. تیۆرا دروستبوونا دەولەتێ و سێ چینێن جڤاکی (لاپەڕە ٢٥ - ٢٧):
+ل دەڤ ئەفلاتوونی دەولەت ژ پێدڤیێن ئابووری و پشکڤەکرنا کاران دروست دبیت و ژ سێ چینان پێکدهێت:
+• چینا کرێکارێن بەرهەمئینەر (جوتیار و پیشەساز): هێزا ئارەزوو و دابینکرنا پێدڤیێن ماددی.
+• چینا سەرباز و پارێزەران: هێزا ئازایەتی و بەرگریکرن ژ وەلاتی.
+• چینا حوکمڕانێن فەیلەسوف: هێزا ئەقڵ و حیکمەتێ کو بڕێڤەبرنا دەولەتێ دگرنە دەست.
+
+٣. دادپەروەری و شیوعیەتا ئەفلاتوونی (لاپەڕە ٢٨ - ٢٩):
+• دادپەروەری بریتییە ژ هندێ کو هەر چینەک و هەر تاکەک کارێ خۆ یێ تایبەت بێی دەستوەردان د کارێ یێن دی دا ئەنجام بدەت.
+• شیوعیەتا مولکایەتی و خێزانی: ئەفلاتوونی تەنێ بۆ چینا حوکمڕان و سەربازان پێشنیاز کر کو مولکێ تایبەت نەبیت دا کو بەرژەوەندیا تایبەت وان ژ خزمەتکرنا بەرژەوەندیا گشتی دوور نەئێخیت.
+
+٤. سیستەمێن حوکمڕانیێ (لاپەڕە ٣٠ - ٣١):
+د پەرتووکا (کۆمار) دا پێنج سیستەم دیارکرن (ئەرستۆکراتی، تیمۆکراتی، ئۆلیگارشی، دیموکراتی، ستەمکاری)، لێ د دوماهیا ژیانا خۆ دا د پەرتووکا (قانوونان - The Laws) دا گەهشتە وێ باوەریێ کو (سیستەمێ تێکەل و سەروەریا یاسایێ) باشترین چارەسەرە بۆ جڤاکێ مرۆڤایەتیێ.`
+                    },
+                    {
+                        pageNum: 'لاپەڕە ٣٢ - ٣٩',
+                        subtitle: 'بەشێ سێیێ: هزرێ سیاسی ل دەڤ ئەرەستۆی (بابێ زانستێ سیاسەتێ)',
+                        text: `١. ژیان و تیۆرا گەشەسەندنا سروشتی یا دەولەتێ (لاپەڕە ٣٢ - ٣٤):
+ئەرەستۆ (٣٨٤ - ٣٢٢ پ.ز) ل باژێڕێ ستاگیرا ژدایکبوو، ٢٠ ساڵان قوتابیێ ئەفلاتوونی بوو و پاشان قوتابخانەیا (لیسیۆم - Lyceum) دامەزراند و ب بابێ زانستێ سیاسەتێ دهێتە ناسین چونکی میتۆدا واقیعی و بەراوردکاری بکارئینا.
+ل دژی ئەفلاتوونی، ئەرەستۆی خێزان ب بنەمایێ سەرەکی یێ جڤاکی دانا: ژ کۆمبوونا خێزانان گوند دروست بوو و ژ کۆمبوونا گوندان دەولەت پەیدا بوو؛ لەوما مرۆڤ ب سروشتێ خۆ (گیانەوەرەکێ سیاسی یە).
+
+٢. سەروەریا یاسایی و پەروەردە (لاپەڕە ٣٥ - ٣٦):
+ئەرەستۆی دەولەتا یاسایان ب بلندترین ڕێکخستنا سیاسی دانا کو ئارمانجا وێ ژیانەکا بەختەوەر و باشە بۆ هەمی هاوولاتیان. سیستەمێ فێرکرنێ دابەشکرە سەر سێ قۆناغێن حەفت ساڵی (٠-٧ ساڵی د ناڤ خێزانێ دا، ٧-١٤ ساڵی پەروەردەیا لەشی و مۆزیک، ١٤-٢١ ساڵی زانست و فەلسەفە).
+
+٣. دابەشکرنا شەشقولی یا سیستەمێن حوکمڕانیێ (لاپەڕە ٣٧ - ٣٩):
+ئەرەستۆی حکومەت ل سەر بنەمایێ ژمارا حوکمڕانان و ئارمانجا وان دابەشکرنە سەر دوو جۆران:
+• سیستەمێن چاک و دروست (ئارمانجا وان بەرژەوەندیا گشتی یە و پابەندی یاسایێ نە):
+  ١. پاشایەتی (حوکمێ ئێک کەسێ چاک).
+  ٢. ئەرستۆکراتی (حوکمێ کێمینەیەکا چاک و زانا).
+  ٣. کۆماری / پۆلیتی (حوکمێ زۆرینەیا هاوولاتیان د ژێر سەروەریا یاسایێ دا).
+• سیستەمێن گەندەڵ و لادەر (ئارمانجا وان بەرژەوەندیا تایبەتە و بێی یاسا نە):
+  ١. ستەمکاری (Tyranny).
+  ٢. ئۆلیگارشی (حوکمێ کێمینەیەکا زەنگین).
+  ٣. دیموکراسییا توندڕەو و بێ یاسا.`
+                    },
+                    {
+                        pageNum: 'لاپەڕە ٤٠ - ٥٠',
+                        subtitle: 'بەشێ چارێ و پێنجێ: قوتابخانێن پشتی ئەرەستۆی و هزرێ سیاسی ل ڕۆما',
+                        text: `١. قوتابخانێن فەلسەفی یێن پشتی ئەرەستۆی (لاپەڕە ٤٠ - ٤٤):
+• قوتابخانەیا کەلبی / ڕەشبین (ئەنتیستینس و دیۆجینیس): بانگەشە بۆ پشتبەستن ب خۆ، سادەیی، ڕەتکرنا دابونەریتێن دەستکرد و وەکهەڤیا سروشتی یا هەمی مرۆڤان کر.
+• قوتابخانەیا ئێپیکوری (ئێپیکور): هەستپێکرن پیڤەرێ زانینێ یە و ئارمانجا ژیانێ گەهشتنە ب بەختەوەری و ئارامیا دەروونی و دوورکەفتن ژ ئێش و ترسێ، و دەولەت بەرهەمێ ڕێککەفتنا مرۆڤانە بۆ پاراستنا بەرژەوەندیان.
+• قوتابخانەیا ڕەواقی / ستۆیکی (زینۆنێ سیتیۆمی): بانگەشە بۆ ئاشتییا ناڤخۆیی، ژیان دگەل ئەقڵ و سروشتی، برایەتیا گەردوونی یا مرۆڤان و جوداکرنا وان تشتێن د دەستێ مە دا ژ یێن دەرڤەی دەستهەلاتا مە کر.
+
+٢. هزرڤانێن سیاسی ل ئیمپراتۆریەتا ڕۆمانی (لاپەڕە ٤٥ - ٥٠):
+• شیشەڕۆن (Cicero - ١٠٦ - ٤٣ پ.ز): جەخت ل سەر یاسایا سروشتی یا نەگوهۆڕ، وەکهەڤیا مرۆڤایەتیێ و دەستوورێ تێکەل کر کو هێزا خەلکی و ئەقڵمەندان دپارێزیت، و دەولەت ب (مولکێ گشتی یێ خەلکی) پێناسە کر.
+• سینیکا (Seneca): مرۆڤ خودان دوو جیهانانە (دەولەتا خۆ یا ناوخۆیی و جیهانا مەزن یا مرۆڤایەتیێ) و بانگەشە بۆ دلۆڤانی و وەکهەڤیا مرۆڤان کر.
+• پۆلیبیوس (Polybius): بازنەیا گەندەڵبوونا حکومەتان شڕۆڤە کر (پاشایەتی دگوهۆڕیت بۆ ستەمکاری، پاشان ئەرستۆکراتی، پاشان ئۆلیگارشی، پاشان دیموکراسی و ئالۆزی) و سەلماند کو (حکومەتا تێکەل) یا ڕۆمانی ڕێگریێ ل هەڕفینا دەولەتێ دکەت.`
+                    }
+                ]
+            },
+            {
+                id: 'book-constitutional-law',
+                title: 'یاسایا دەستووری: تیۆرا دەولەتێ و سیستەمێن سیاسی',
+                author: 'زانکۆیا نەورۆز • کۆلیژا یاسا و زانستێن سیاسی',
+                category: 'یاسایا دەستووری',
+                color: 'from-emerald-700 via-teal-800 to-slate-950',
+                summary: 'کورتەیەکا مەنهەجی ب ٥ کورتەبەشان ل سەر چوارچۆڤەیێ تیۆری یێ دەولەتێ، ڕوکنێن دەولەتێ (گەل، هەرێم ب ئەرد و ئاڤ و ئەسمان ڤە، دەستهەلاتا سیاسی، دانپێدانا نیڤدەولەتی)، تیۆرێن پەیدابوونا دەولەتێ (تیۆکراتی، خێزانی، هێز، گرێبەستا جڤاکی، گەشەسەندنا دیرۆکی)، تایبەتمەندیێن دەولەتێ، و سێ دەستهەلاتێن دەولەتێ.',
+                pages: [
+                    {
+                        pageNum: 'لاپەڕە ١ - ٦',
+                        subtitle: 'زانکۆیا نەورۆز • پێشەکی و پەیکەرێ گشتی یێ یاسایا دەستووری',
+                        text: `زانکۆیا نەورۆز — کۆلیژا یاسا و زانستێن سیاسی — پەیوەندیێن نیڤدەولەتی و دبلۆماسی
+
+پێشەکی (لاپەڕە ٣ - ٥):
+ئەڤ پەرتووکە بەرهەمێ هەول و خەباتا چەند مامۆستایێن پسپۆر یێن یاسایا دەستووری یە ل زانکۆیێن هەرێما کوردستانێ - عێراق، کو ب مەبەستا پێشڤەبرنا مەنهەجێ خواندنا بلند و گونجاندن دگەل گوهۆڕینێن دەستووری و سیاسی یێن هەڤچەرخ هاتییە بەرهەڤکرن.
+
+پەرتووک ل سەر سێ فەسلێن سەرەکی هاتییە دابەشکرن (٨٠ لاپەڕە):
+• فەسلێ ئێکێ: چوارچۆڤێ تیۆری یێ چەمکێ دەولەتێ، تیۆرێن پەیدابوونا دەولەتێ، ڕوکنێن دەولەتێ و تایبەتمەندیێن وێ.
+• فەسلێ دووێ: جۆرێن دەولەتان (سادە و ئالۆز/فیدراڵی) و سیستەمێن حوکمڕانیێ (پەرلەمانی، سەرۆکایەتی، تێکەل).
+• فەسلێ سێیێ: دەولەتا یاسایی، ماف و ئازادیێن گشتی، پارتێن سیاسی و دەستوورێ کۆمارا عێراقێ یێ ساڵا ٢٠٠٥ وەک پاشکۆ.`
+                    },
+                    {
+                        pageNum: 'لاپەڕە ٧ - ١٠',
+                        subtitle: 'پێناسەیا دەولەتێ و پەیماننامەیا مۆنتڤیدیۆ (١٩٣٣)',
+                        text: `پێناسەیا دەولەتێ د یاسایا دەستووری و نیڤدەولەتی دا (لاپەڕە ٧ - ١٠):
+١. ئەندری هۆریۆ (André Hauriou):
+دەولەت کۆمەکا مرۆڤانە ل سەر ئەردەکی دیارکری جێگیر بووینە و سیستەمەکا جڤاکی، سیاسی و یاسایی پەیڕەو دکەن کو ئارمانجا وێ بەرژەوەندیا گشتی یە، و ئەڤ سیستەمە دەستهەلاتەک دپارێزیت کو خودان هێزێن زۆرەملێ یە.
+
+٢. كارێ دی مالێبێرگ (Carré de Malberg):
+دەولەت کۆمەکا مرۆڤانە ل سەر هەرێمەکا دیارکری ئاکنجی بووینە و ڕێکخستنەکێ وان دگریتە خۆ کو ژێ دەستهەلاتەکا بلند یا بڕیاردانێ و سەپاندنا فەرمانان دروست دبیت.
+
+٣. ماددەیا ئێکێ ژ ڕێککەفتننامەیا مۆنتڤیدیۆ (ساڵا ١٩٣٣):
+بۆ هندێ کو دەولەت وەک کەسەکی یاسایا نیڤدەولەتی بهێتە هژمارتن، پێدڤییە چار مەرجێن بنەڕەتی تێدا هەبن:
+  ١. گەلەکی بەردەوام و جێگیر (Permanent Population).
+  ٢. هەرێمەکا جوگرافی یا دیارکری (Defined Territory).
+  ٣. حکومەت و دەستهەلاتا سیاسی (Government).
+  ٤. شیانا چوونە د ناڤ پەیوەندیێن نیڤدەولەتی دا دگەل دەولەتێن دی (Capacity to enter into relations with other states).`
+                    },
+                    {
+                        pageNum: 'لاپەڕە ١١ - ١٩',
+                        subtitle: 'تیۆرێن بنەمایێ پەیدابوونا دەولەتێ',
+                        text: `تیۆرێن سەرەکی ل سەر چەوانیا پەیدابوونا دەولەتێ (لاپەڕە ١١ - ١٩):
+١. تیۆرێن تیۆکراتی (ئایینی):
+دەستهەلاتێ بۆ ئیرادەیا خودایی ڤەدگەڕینن و دابەش دبنە سەر سێ جۆران: تیۆرا سروشتێ خودایی یێ حوکمڕانی (وەک فیرعەونان)، تیۆرا مافێ خودایی یێ ڕاستەوخۆ (خودێ ڕاستەوخۆ حوکمڕانی هەلدبژێریت)، و تیۆرا مافێ خودایی یێ نەڕاستەوخۆ (خودێ ڕووداوان ئاراستە دکەت دا کو گەل حوکمڕانی هەلبژێریت).
+
+٢. تیۆرا خێزانی (پاتریارکی):
+خێزان ب خانەیا ئێکێ یا جڤاکی و دەولەتێ ددانیت، کو ژ گەشەسەندنا خێزانێ عەشیرەت، پاشان گوند، باژێڕ و د دوماهیێ دا دەولەت دروست بوویە و دەستهەلاتا حوکمڕانی وەک دەستهەلاتا بابێ خێزانێ یە.
+
+٣. تیۆرا هێز و زالبوونێ:
+دەولەت د ئەنجامێ ململانێ، سەرکەفتن و زالبوونا کۆمەکا بهێز ل سەر یێن لاواز پەیدا بوویە و حوکمڕانی ب ڕێکا هێزا ماددی و سەربازی هاتییە سەپاندن.
+
+٤. تیۆرا گرێبەستا جڤاکی (Social Contract):
+• تۆماس هۆبز (پەرتووکا لیڤیاسان ١٦٥١): مرۆڤ بەری دەولەتێ د جەنگێ هەمییان دژی هەمییان دا دژیا، لەوما تاک هەمی مافێن خۆ ددەنە حوکمڕانی بۆ نەهێلانا ئالۆزیێ (دەستهەلاتا ڕەها یا حوکمڕانی).
+• جۆن لۆک (١٦٩٠): مرۆڤ ب ئازادی و وەکهەڤی دژیا و گرێبەست تەنێ بۆ پاراستنا مافێن سروشتی (ژیان، ئازادی، مولکایەتی) هاتە کرن، لەوما دەستهەلاتا حوکمڕانی سنووردارە و گەل مافێ شۆڕشێ هەیە.
+• جان جاک ڕۆسۆ (١٧٦٢): ئیرادەیا گشتی یا گەلی ژێدەرێ سەروەریێ یە، گەل خۆ ب خۆ حوکم دکەت و حوکمڕان تەنێ بریکارێ جێبەجێکارێ ئیرادەیا گەلی یە.
+
+٥. تیۆرا گەشەسەندنا دیرۆکی و جڤاکی:
+دەولەت بەرهەمێ کارلێککرنا هوکارێن مێژوویی، جڤاکی، ئابووری و هوشیاریا سیاسی یە د درێژاهیا چاخان دا (ئەڤە نێزیکترین تیۆرە ژ لۆژیکی و واقیعێ زانستی).`
+                    },
+                    {
+                        pageNum: 'لاپەڕە ٢٠ - ٢٦',
+                        subtitle: 'کۆلەکێن دەولەتێ: ١. گەل و ٢. هەرێم (ئەرد، ئاڤ، ئەسمان)',
+                        text: `١. کۆلەکێ ئێکێ: گەل (الشعب) (لاپەڕە ٢٠ - ٢٢):
+کۆما وان تاکانە کو ب ڕێکا پەیوەندییا یاسایی و سیاسی یا (ڕەگەزنامە / ناسنامە - الجنسية) ب دەولەتێ ڤە گرێداینە، چ ل ناڤ ئاخا دەولەتێ بن یان ل دەرڤە بژین. جوداهی هەیە د ناڤبەرا:
+• گەلێ جڤاکی: هەمی وەلاتیێن خودان ڕەگەزنامەیا دەولەتێ بێی جوداهیا ژیێ وان.
+• گەلێ سیاسی: ئەو وەلاتیێن کو مافێن سیاسی (وەک دەنگدان و خۆبەربژێرکرنێ) هەنە.
+• ئاکنجیان (السكان / دانیشتووان): هەمی کەسێن ل سەر ئاخا دەولەتێ دژین (وەلاتی و بیانی و پەنابەر).
+• جوداهیا گەل و نەتەوەی: گەل چەمکەکێ یاسایی و سیاسی یە، لێ نەتەوە چەمکەکێ مێژوویی، زمانەوانی و کولتووری یە.
+
+٢. کۆلەکێ دووێ: هەرێم (الإقليم) (لاپەڕە ٢٣ - ٢٦):
+ئەو ڕووبەرێ جوگرافی یێ دیارکری یە کو گەل ل سەر دژیت و دەولەت سەروەریا خۆ ل سەر دسەپینیت و ژ سێ پشکان پێکدهێت:
+• هەرێمێ وشکانی (ئەرد): ئاخا سەر زەڤی و ژێر زەڤی ب هەمی سامانێن سروشتی ڤە.
+• هەرێمێ ئاڤی: ڕووبار، دەریاچە و دەریایا هەرێمی (١٢ میلێن دەریایی ل دویڤ پەیمانا یاسایا دەریایا ساڵا ١٩٨٢).
+• هەرێمێ ئەسمانی: ئەو بۆشاییا ئەسمانی یا دکەڤیتە سەر هەرێمێ وشکانی و ئاڤی یێ دەولەتێ.`
+                    },
+                    {
+                        pageNum: 'لاپەڕە ٢٧ - ٨٠',
+                        subtitle: 'کۆلەکێ سێیێ: دەستهەلاتا سیاسی، سەروەری و سێ دەستهەلاتێن دەولەتێ',
+                        text: `٣. کۆلەکێ سێیێ: دەستهەلاتا سیاسی و سەروەری (السلطة السياسية والسيادة) (لاپەڕە ٢٧ - ٤٨):
+• سەروەری (السيادة): دەستهەلاتەکا بلند، سەربەخۆ و ڕەسەنە کو چ دەستهەلاتەکا دی ل سەر نینە د ناوخۆیێ وەلاتی دا و ملکەچی چ دەولەتەکا بیانی نابیت.
+• تایبەتمەندیێن دەولەتێ: کەسایەتییا مەعنەوی (الشخصية المعنوية) و سەروەریا ناوخۆیی و دەرەکی.
+
+٤. سێ دەستهەلاتێن سەرەکی یێن دەولەتێ (لاپەڕە ٤٩ - ٨٠):
+• دەستهەلاتا یاسادانانێ (السلطة التشريعية - پەرلەمان): دانانا یاسایان، پەسەندکرنا بودجەی و چاڤدێریکرنا حکومەتێ.
+• دەستهەلاتا جێبەجێکرنێ (السلطة التنفيذية - حکومەت و سەرۆکایەتی): جێبەجێکرنا یاسایان، بڕێڤەبرنا کاروبارێن گشتی و سیاسەتا دەرڤە.
+• دەستهەلاتا دادوەری (السلطة القضائية - دادگەهـ): سەربەخۆیە و ئەرکێ وێ پاراستنا دەستوور، دادپەروەری و ماف و ئازادیێن هاوولاتیانە.`
+                    }
+                ]
+            }
+        ];
+
+        // Book reader modal state & functions
+        let currentReaderBookId = null;
+        let currentReaderPageIdx = 0;
+        let currentReaderMode = 'text';
+
+        // Opens the interactive book reader modal in text or embedded PDF mode
+        window.openBookModal = function(bookId, pageIdx = 0, startInPdf = false) {
+            const book = universityBooks.find(b => b.id === bookId) || universityBooks[0];
+            currentReaderBookId = book.id;
+            currentReaderPageIdx = Math.max(0, Math.min(pageIdx, book.pages.length - 1));
+
+            document.getElementById('reader-book-meta').textContent = `${book.category} • ${book.author} • ${book.pages.length} کورتەبەش`;
+            document.getElementById('reader-book-title').textContent = book.title;
+
+            renderBookReaderPage();
+            setReaderMode(startInPdf ? 'pdf' : 'text');
+            document.getElementById('book-reader-modal').classList.remove('hidden');
+        };
+
+        // Closes the interactive book reader modal
+        window.closeBookModal = function() {
+            document.getElementById('book-reader-modal')?.classList.add('hidden');
+            const pdfIframe = document.getElementById('reader-pdf-iframe');
+            const previewUrl = pdfIframe?.dataset.objectUrl;
+            if (pdfIframe && previewUrl) {
+                pdfIframe.src = 'about:blank';
+                URL.revokeObjectURL(previewUrl);
+                delete pdfIframe.dataset.objectUrl;
+            }
+        };
+
+        // Switches between excerpt text and its printable HTML preview
+        window.setReaderMode = function(mode) {
+            currentReaderMode = mode;
+            const textView = document.getElementById('reader-text-view');
+            const pdfView = document.getElementById('reader-pdf-view');
+            const textBtn = document.getElementById('reader-mode-text-btn');
+            const pdfBtn = document.getElementById('reader-mode-pdf-btn');
+
+            if (mode === 'pdf') {
+                textView?.classList.add('hidden');
+                pdfView?.classList.remove('hidden');
+                textBtn?.classList.replace('bg-[#0657e4]', 'bg-slate-600');
+                const book = universityBooks.find(b => b.id === currentReaderBookId) || universityBooks[0];
+                const pdfIframe = document.getElementById('reader-pdf-iframe');
+                if (pdfIframe) {
+                    const previousUrl = pdfIframe.dataset.objectUrl;
+                    if (previousUrl) URL.revokeObjectURL(previousUrl);
+                    const htmlDoc = buildBookPrintableHtml(book);
+                    const blob = new Blob([htmlDoc], { type: 'text/html;charset=utf-8' });
+                    const previewUrl = URL.createObjectURL(blob);
+                    pdfIframe.dataset.objectUrl = previewUrl;
+                    pdfIframe.src = previewUrl;
+                }
+            } else {
+                pdfView?.classList.add('hidden');
+                textView?.classList.remove('hidden');
+                textBtn?.classList.replace('bg-slate-600', 'bg-[#0657e4]');
+            }
+        };
+
+        // Renders the current excerpt text and section tabs inside the book reader
+        function renderBookReaderPage() {
+            const book = universityBooks.find(b => b.id === currentReaderBookId) || universityBooks[0];
+            const page = book.pages[currentReaderPageIdx] || book.pages[0];
+
+            document.getElementById('reader-page-badge').textContent = page.pageNum;
+            document.getElementById('reader-page-subtitle').textContent = page.subtitle;
+            document.getElementById('reader-page-text').textContent = page.text;
+            document.getElementById('reader-page-counter').textContent = `${currentReaderPageIdx + 1} / ${book.pages.length} بەش`;
+
+            const prevBtn = document.getElementById('reader-prev-btn');
+            const nextBtn = document.getElementById('reader-next-btn');
+            if (prevBtn) prevBtn.disabled = currentReaderPageIdx <= 0;
+            if (nextBtn) nextBtn.disabled = currentReaderPageIdx >= book.pages.length - 1;
+
+            const tabsBox = document.getElementById('reader-page-tabs');
+            if (tabsBox) {
+                tabsBox.innerHTML = book.pages.map((p, idx) => `
+                    <button type="button" onclick="currentReaderPageIdx=${idx}; setReaderMode('text'); renderBookReaderPage();" class="px-2.5 py-1 rounded-lg text-[11px] font-black shrink-0 transition ${idx === currentReaderPageIdx ? 'bg-[#0657e4] text-white' : 'bg-white text-[#04255c] hover:bg-blue-50'}">
+                        ${p.pageNum}
+                    </button>
+                `).join('');
+            }
+        }
+
+        // Navigates to previous or next page in the book reader
+        window.navigateBookPage = function(step) {
+            const book = universityBooks.find(b => b.id === currentReaderBookId) || universityBooks[0];
+            const nextIdx = currentReaderPageIdx + step;
+            if (nextIdx >= 0 && nextIdx < book.pages.length) {
+                currentReaderPageIdx = nextIdx;
+                setReaderMode('text');
+                renderBookReaderPage();
+            }
+        };
+
+        // Builds a printable HTML layout for the included excerpt sections
+        function buildBookPrintableHtml(book) {
+            const pagesHtml = book.pages.map(p => `
+                <div style="page-break-after: always; padding: 36px 42px; border: 1px solid #cbd5e1; border-radius: 14px; margin-bottom: 24px; background: #ffffff;">
+                    <div style="display:flex; justify-content:space-between; border-bottom:2px solid #0657e4; padding-bottom:10px; margin-bottom:18px; color:#04255c; font-weight:800; font-size:14px;">
+                        <span>${book.title}</span>
+                        <span>${p.pageNum}</span>
+                    </div>
+                    <h2 style="color:#0657e4; font-size:18px; margin-bottom:14px;">${p.subtitle}</h2>
+                    <div style="white-space:pre-line; line-height:2.1; font-size:15px; color:#1e293b;">${p.text}</div>
+                </div>
+            `).join('');
+            return `<!DOCTYPE html><html lang="ku" dir="rtl"><head><meta charset="UTF-8"><title>${book.title}</title>
+                <style>body{font-family:Tahoma,Arial,sans-serif;background:#f1f5f9;padding:20px;margin:0;}@media print{body{background:#fff;padding:0;}}</style>
+                </head><body>
+                <div style="text-align:center;padding:30px;background:#031d49;color:#fff;border-radius:14px;margin-bottom:24px;">
+                    <h1 style="margin:0 0 8px 0;font-size:24px;">${book.title}</h1>
+                    <p style="margin:0;color:#bae6fd;font-size:14px;">${book.author} • ${book.pages.length} کورتەبەش</p>
+                </div>
+                ${pagesHtml}
+                </body></html>`;
+        }
+
+        // Opens the browser print dialog; users can print or choose Save as PDF.
+        window.downloadCurrentBookPdf = function() {
+            const book = universityBooks.find(b => b.id === currentReaderBookId) || universityBooks[0];
+            const htmlDoc = buildBookPrintableHtml(book);
+            const blob = new Blob([htmlDoc], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const win = window.open(url, '_blank');
+            if (win) {
+                win.onload = () => {
+                    try { win.print(); } catch (_) {}
+                };
+            }
+        };
+
+        // Conversation history for multi-turn accurate AI chat
+        let aiConversationHistory = [];
+        let geminiApiKey = '';
+
+        window.saveGeminiApiKey = function() {
+            const input = document.getElementById('gemini-api-key');
+            const status = document.getElementById('gemini-api-key-status');
+            const key = input?.value.trim() || '';
+            if (!key) {
+                if (status) status.textContent = 'کلیلیدەکێ دروست بنڤیسە پاشی بەکارئینانێ بکە.';
+                return;
+            }
+            geminiApiKey = key;
+            if (input) input.value = '';
+            if (status) status.textContent = 'کلیلید ل ئەڤ پەڕەیێ هاتە چالاککرن؛ د فایلێ HTML دا ناهێتە پاراستن.';
+        };
+
+        window.clearGeminiApiKey = function() {
+            geminiApiKey = '';
+            const input = document.getElementById('gemini-api-key');
+            const status = document.getElementById('gemini-api-key-status');
+            if (input) input.value = '';
+            if (status) status.textContent = 'کلیلید هاتە ژێبرن؛ بۆ AI کلیلیدەکا نوو پێدڤییە.';
+        };
+
+        // Calls Gemini 3 Flash with exponential backoff for accurate translation and natural conversation
+        async function callGeminiFlash(userText, systemPrompt, history = []) {
+            if (!geminiApiKey) throw new Error('Gemini API key is not configured');
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${encodeURIComponent(geminiApiKey)}`;
+            const contents = [
+                ...history,
+                { role: 'user', parts: [{ text: userText }] }
+            ];
+            const payload = {
+                contents,
+                systemInstruction: {
+                    parts: [{ text: systemPrompt }]
+                }
+            };
+
+            const delays = [1000, 2000, 4000];
+            for (let attempt = 0; attempt <= delays.length; attempt++) {
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                    const result = await response.json();
+                    const reply = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+                    if (reply && reply.trim()) return reply.trim();
+                    throw new Error('Empty response');
+                } catch (err) {
+                    if (attempt === delays.length) throw err;
+                    await new Promise(r => setTimeout(r, delays[attempt]));
+                }
+            }
+        }
+
+        // Swaps source and target languages in the AI Translator
+        window.swapTranslatorLanguages = function() {
+            const src = document.getElementById('tr-source-lang');
+            const tgt = document.getElementById('tr-target-lang');
+            if (!src || !tgt || src.value === 'auto') return;
+            const prevSrc = src.value;
+            src.value = tgt.value;
+            tgt.value = prevSrc;
+        };
+
+        // Translates text accurately with Gemini AI
+        window.handleAiTranslate = async function() {
+            const inputEl = document.getElementById('tr-input-text');
+            const outputEl = document.getElementById('tr-output-text');
+            const srcLang = document.getElementById('tr-source-lang')?.value || 'auto';
+            const tgtLang = document.getElementById('tr-target-lang')?.value || 'Kurdish Badini (کوردیا بادینی)';
+            const btn = document.getElementById('tr-submit-btn');
+
+            if (!inputEl || !outputEl || !inputEl.value.trim()) return;
+            const textToTranslate = inputEl.value.trim();
+
+            if (btn) btn.disabled = true;
+            outputEl.textContent = 'چاڤەڕێ بە، وەرگێڕانا دروست دهێتە کرن...';
+
+            const sysPrompt = `You are a professional, native-level translator specializing in Kurdish (both Badini/Behdini dialect using Arabic-Kurdish script and Sorani dialect), Arabic, English, Turkish, French, Persian, and German.
+Translate the user's text accurately, naturally, and preserving exact meaning and tone into ${tgtLang}.
+If the target language is Kurdish Badini (کوردیا بادینی), use authentic, fluent Badini vocabulary and grammar (e.g., ئەز، تو، ئەو، دێ، هاتییە، دکەت، چەوا، نوکە).
+Output ONLY the final translated text without any extra commentary or labels.`;
+
+            const prompt = srcLang === 'auto'
+                ? `Translate this text into ${tgtLang}:\n\n${textToTranslate}`
+                : `Translate this text from ${srcLang} into ${tgtLang}:\n\n${textToTranslate}`;
+
+            try {
+                const translated = await callGeminiFlash(prompt, sysPrompt);
+                outputEl.textContent = translated;
+            } catch (_) {
+                outputEl.textContent = geminiApiKey
+                    ? 'ببورە، دەمێ گرێدانێ ب وەرگێڕا زیرەک ڤە ئاریشەیەک پەیدا بوو. هیڤیە دووبارە هەول بدە.'
+                    : 'بۆ دەستپێکرنا وەرگێڕانێ، کلیلیدێ Gemini ل سەرەوە چالاک بکە.';
+            } finally {
+                if (btn) btn.disabled = false;
+            }
+        };
+
+        // Copies translated output to clipboard using execCommand fallback
+        window.copyTranslatedText = function() {
+            const outputEl = document.getElementById('tr-output-text');
+            const copyBtn = document.getElementById('tr-copy-btn');
+            if (!outputEl) return;
+            const text = outputEl.textContent.trim();
+            if (!text || text === 'وەرگێڕان دێ ل ڤێرە دیار بیت...') return;
+
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); } catch (_) {}
+            document.body.removeChild(ta);
+
+            if (copyBtn) {
+                const oldHtml = copyBtn.innerHTML;
+                copyBtn.innerHTML = '<i class="fa-solid fa-check"></i> هاتە کۆپیکرن';
+                setTimeout(() => { copyBtn.innerHTML = oldHtml; }, 1800);
+            }
+        };
+
+        // Reads translated text aloud using browser speech synthesis
+        window.speakTranslatedText = function() {
+            const outputEl = document.getElementById('tr-output-text');
+            if (!outputEl || !('speechSynthesis' in window)) return;
+            const text = outputEl.textContent.trim();
+            if (!text || text === 'وەرگێڕان دێ ل ڤێرە دیار بیت...') return;
+            window.speechSynthesis.cancel();
+            const utter = new SpeechSynthesisUtterance(text);
+            const tgt = document.getElementById('tr-target-lang')?.value || '';
+            if (tgt.includes('English')) utter.lang = 'en-US';
+            else if (tgt.includes('Turkish')) utter.lang = 'tr-TR';
+            else if (tgt.includes('French')) utter.lang = 'fr-FR';
+            else if (tgt.includes('German')) utter.lang = 'de-DE';
+            else utter.lang = 'ar-SA';
+            window.speechSynthesis.speak(utter);
+        };
+
+        // Sends a preset question to the AI chat
+        window.sendQuickAiPrompt = function(question) {
+            const inp = document.getElementById('ai-user-input');
+            if (!inp) return;
+            inp.value = question;
+            handleAiChat(new Event('submit'));
+        };
+
+        // Clears AI chat conversation history
+        window.clearAiChatHistory = function() {
+            aiConversationHistory = [];
+            const box = document.getElementById('ai-chat-box');
+            if (box) {
+                box.innerHTML = `<div class="bg-blue-50 border-r-4 border-[#0657e4] p-3.5 rounded-xl text-[#04255c] leading-relaxed">چات هاتە پاقژکرن. پرسیارا خۆ یا نوو بنڤیسە!</div>`;
+            }
+        };
+
+        // Handles multi-turn AI chat submission with accurate Badini/multilingual responses
+        async function handleAiChat(e) {
+            e.preventDefault();
+            const inp = document.getElementById('ai-user-input');
+            const box = document.getElementById('ai-chat-box');
+            const sendBtn = document.getElementById('ai-chat-send-btn');
+            if (!inp || !box || !inp.value.trim()) return;
+
+            const msg = inp.value.trim();
+            inp.value = '';
+            if (sendBtn) sendBtn.disabled = true;
+
+            const userBubble = document.createElement('div');
+            userBubble.className = 'bg-purple-50 border-l-4 border-purple-600 p-3.5 rounded-xl font-bold text-slate-900 text-right';
+            userBubble.textContent = msg;
+            box.appendChild(userBubble);
+
+            const replyBubble = document.createElement('div');
+            replyBubble.className = 'bg-white border border-blue-200 border-r-4 border-r-[#0657e4] p-3.5 rounded-xl text-slate-800 leading-relaxed whitespace-pre-line shadow-sm';
+            replyBubble.textContent = 'چاڤەڕێ بە، NEW AI هزر دکەت...';
+            box.appendChild(replyBubble);
+            box.scrollTop = box.scrollHeight;
+
+            const sysPrompt = `You are NEW AI, an intelligent, accurate, and helpful assistant integrated into the NEW News & Academic Portal in Duhok, Kurdistan Region.
+Respond in the exact same language and dialect the user writes in:
+- If the user writes in Kurdish Badini (بادینی), reply in clear, natural, grammatical Kurdish Badini (using ئەز، تو، ئەو، دێ، یە، نە، چەوا، بۆچی، دشیێ).
+- If the user writes in Kurdish Sorani, reply in fluent Sorani.
+- If the user writes in Arabic, English, Turkish, or any other language, reply fluently in that language.
+Give accurate, well-structured, factual, and clear answers. Keep formatting clean without messy markdown symbols.`;
+
+            try {
+                const replyText = await callGeminiFlash(msg, sysPrompt, aiConversationHistory);
+                replyBubble.textContent = replyText;
+                aiConversationHistory.push({ role: 'user', parts: [{ text: msg }] });
+                aiConversationHistory.push({ role: 'model', parts: [{ text: replyText }] });
+                if (aiConversationHistory.length > 12) {
+                    aiConversationHistory = aiConversationHistory.slice(-12);
+                }
+            } catch (_) {
+                replyBubble.textContent = geminiApiKey
+                    ? 'ببورە، دەمێ بەرسڤدانێ دا ئاریشەیەک پەیدا بوو. هیڤیە دووبارە پرسیارا خۆ بهنێرە.'
+                    : 'بۆ چالاککرنا NEW AI، سەرەتا کلیلیدێ Gemini بنڤیسە.';
+            } finally {
+                if (sendBtn) sendBtn.disabled = false;
+                box.scrollTop = box.scrollHeight;
+            }
+        }
+
+        // Application state variables
+        let currentLang = 'ku_badini';
+        let currentNewsFilter = 'all';
+        let currentChannelFilter = 'all';
+        let activeChannelId = 'alhadath';
+        let activeWeatherCityId = 'duhok';
+        let weatherRequestId = 0;
+        let liveHlsInstance = null;
+        let leafletMap = null;
+
+        // Cities with real Wikimedia city photography & coordinates for weather page
+        const weatherCities = [
+            {
+                id: 'duhok',
+                name: 'دهۆک (Duhok)',
+                shortName: 'دهۆک',
+                region: 'پارێزگەها دهۆکێ • هەرێما کوردستانێ',
+                lat: 36.8669,
+                lon: 42.9503,
+                photo: 'https://commons.wikimedia.org/wiki/Special:FilePath/Duhok%2C%20Kurdistan%2C%20Iraq.JPG?width=1400',
+                fallback: { temp: 6, high: 12, low: 2, feels: 3, cond: 'عەورە و سار • ئەگەرێ مژێ', wind: 14, windDir: 'باکوورێ ڕۆژئاڤا', humidity: 82, dew: 3, vis: 4.5, uv: 2, clouds: 75, pressure: 1018, precip: 1.2, snowfall: 0.4, sunrise: '07:06 AM', sunset: '04:55 PM' }
+            },
+            {
+                id: 'erbil',
+                name: 'هەولێر (Erbil)',
+                shortName: 'هەولێر',
+                region: 'پایتەختێ هەرێما کوردستانێ',
+                lat: 36.1911,
+                lon: 44.0092,
+                photo: 'https://commons.wikimedia.org/wiki/Special:FilePath/Citadel%20of%20Hewl%C3%AAr%20(Erbil),%20Iraqi%20Kurdistan.jpg?width=1400',
+                fallback: { temp: 8, high: 14, low: 4, feels: 6, cond: 'نیڤ عەورە', wind: 12, windDir: 'باکوور', humidity: 72, dew: 3, vis: 8.0, uv: 3, clouds: 55, pressure: 1019, precip: 0.2, snowfall: 0.0, sunrise: '07:01 AM', sunset: '04:52 PM' }
+            },
+            {
+                id: 'sulaymaniyah',
+                name: 'سلێمانی (Sulaymaniyah)',
+                shortName: 'سلێمانی',
+                region: 'پارێزگەها سلێمانیێ • هەرێما کوردستانێ',
+                lat: 35.5613,
+                lon: 45.4308,
+                photo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Sulaymaniyah_city.jpg/1280px-Sulaymaniyah_city.jpg',
+                fallback: { temp: 5, high: 11, low: 1, feels: 2, cond: 'عەورە و مژ ل چیایان', wind: 16, windDir: 'باکوورێ ڕۆژهەلات', humidity: 85, dew: 2, vis: 3.8, uv: 2, clouds: 80, pressure: 1017, precip: 2.1, snowfall: 1.5, sunrise: '06:55 AM', sunset: '04:48 PM' }
+            },
+            {
+                id: 'zakho',
+                name: 'زاخۆ (Zakho)',
+                shortName: 'زاخۆ',
+                region: 'ئیدارەیا سەربەخۆ یا زاخۆ • کوردستان',
+                lat: 37.1436,
+                lon: 42.6859,
+                photo: 'https://commons.wikimedia.org/wiki/Special:FilePath/Duhok%2C%20Kurdistan%2C%20Iraq.JPG?width=1400',
+                fallback: { temp: 7, high: 13, low: 3, feels: 4, cond: 'عەورە و فێنک', wind: 13, windDir: 'باکوورێ ڕۆژئاڤا', humidity: 78, dew: 3, vis: 6.0, uv: 2, clouds: 65, pressure: 1018, precip: 0.8, snowfall: 0.0, sunrise: '07:08 AM', sunset: '04:56 PM' }
+            }
+        ];
+
+        // Comprehensive Kurdish & Arabic Live TV Channels Dataset (Al Hadath, Al Arabiya, Al Jazeera, Asharq, Rudaw, K24, AVA, etc.)
+        const liveChannels = [
+            // Arabic News & Satellite Channels
+            { id: 'alhadath', group: 'arabic', name: 'الحدث • Al Hadath', lang: 'عەرەبی • LIVE HD', type: 'hls', stream: 'https://shls-live-enc.edgenextcdn.net/out/v1/0158145020574a989a2520201f3229f5/index.m3u8', fallbackYt: 'xNy2_V0B1r0' },
+            { id: 'alarabiya', group: 'arabic', name: 'العربية • Al Arabiya', lang: 'عەرەبی • LIVE HD', type: 'hls', stream: 'https://live.alarabiya.net/alarabiapublish/alarabiya.smil/playlist.m3u8', fallbackYt: 'n7eQejkXbnM' },
+            { id: 'aljazeera', group: 'arabic', name: 'الجزيرة • Al Jazeera', lang: 'عەرەبی • LIVE HD', type: 'hls', stream: 'https://live-hls-web-aja.getaj.net/AJA/index.m3u8', fallbackYt: 'bNyUyrR0PHo' },
+            { id: 'aljazeeramubasher', group: 'arabic', name: 'الجزيرة مباشر • Mubasher', lang: 'عەرەبی • LIVE', type: 'hls', stream: 'https://live-hls-web-ajm.getaj.net/AJM/index.m3u8', fallbackYt: 'rvJOGZZiZF8' },
+            { id: 'asharq', group: 'arabic', name: 'الشرق للأخبار • Asharq', lang: 'عەرەبی • LIVE HD', type: 'hls', stream: 'https://svs.itworkscdn.net/asharqnewslive/asharqnews.smil/playlist.m3u8', fallbackYt: 'f6VpkfV7m4Y' },
+            { id: 'skynewsarabia', group: 'arabic', name: 'سكاي نيوز عربية • Sky News', lang: 'عەرەبی • LIVE HD', type: 'hls', stream: 'https://stream.skynewsarabia.com/hls/sna.m3u8', fallbackYt: 'U--OjmpjF5o' },
+            { id: 'france24ar', group: 'arabic', name: 'فرانس 24 • France 24 AR', lang: 'عەرەبی • LIVE', type: 'hls', stream: 'https://live.france24.com/hls/live/2037222-b/F24_AR_HI_HLS/master_5000.m3u8', fallbackYt: '3ursYA8uhBU' },
+            { id: 'alaraby', group: 'arabic', name: 'التلفزيون العربي • Al Araby', lang: 'عەرەبی • LIVE', type: 'hls', stream: 'https://alaraby.cdn.octivid.com/alaraby/smil:alaraby.stream.smil/playlist.m3u8', fallbackYt: 'e2RgSa1Wt5o' },
+            // Kurdish News & General Satellite Channels
+            { id: 'rudaw', group: 'kurdish', name: 'ڕووداو • Rudaw TV', lang: 'کوردی • HD', type: 'hls', stream: 'https://svs.itworkscdn.net/rudawlive/rudawlive.smil/playlist.m3u8' },
+            { id: 'k24', group: 'kurdish', name: 'کوردستان 24 • K24', lang: 'کوردی • HD', type: 'hls', stream: 'https://ks24hls.cdn.net/k24/k24live/playlist.m3u8' },
+            { id: 'channel8', group: 'kurdish', name: 'کەنال 8 • Channel 8', lang: 'کوردی • HD', type: 'hls', stream: 'https://live.channel8.com/Channel8-Kurdish/index.m3u8' },
+            { id: 'avatv', group: 'kurdish', name: 'ئاڤا تیڤی • AVA TV', lang: 'کوردی • HD', type: 'hls', stream: 'https://svs.itworkscdn.net/avamedialive/avamedia.smil/playlist.m3u8' },
+            { id: 'kurdsatnews', group: 'kurdish', name: 'کوردسات نیوز • Kurdsat News', lang: 'کوردی • HD', type: 'hls', stream: 'https://svs.itworkscdn.net/kurdsatnewslive/kurdsatnews.smil/playlist.m3u8' },
+            { id: 'speda', group: 'kurdish', name: 'سپێدە • Speda TV', lang: 'کوردی • HD', type: 'hls', stream: 'https://svs.itworkscdn.net/spedalivelive/speda.smil/playlist.m3u8' },
+            { id: 'nrt', group: 'kurdish', name: 'ئێن ئاڕ تی • NRT HD', lang: 'کوردی • HD', type: 'hls', stream: 'https://svs.itworkscdn.net/nrt1live/nrt1.smil/playlist.m3u8' },
+            { id: 'kurdistantv', group: 'kurdish', name: 'کوردستان تیڤی • Kurdistan TV', lang: 'کوردی • HD', type: 'hls', stream: 'https://svs.itworkscdn.net/ktvlive/ktv.smil/playlist.m3u8' }
+        ];
+
+        // Decodes WMO weather codes into Kurdish Badini labels, icons, and snow/fog flags
+        function decodeWeatherWMO(code, snowfall = 0) {
+            const c = Number(code || 0);
+            if ([71, 73, 75, 77, 85, 86].includes(c) || Number(snowfall) > 0) {
+                return { label: 'بەفر بارین', icon: 'fa-snowflake text-sky-300', isSnow: true, isFog: false };
+            }
+            if ([45, 48].includes(c)) {
+                return { label: 'مژ و تەم', icon: 'fa-smog text-amber-300', isSnow: false, isFog: true };
+            }
+            if ([51, 53, 55, 61, 63, 65, 80, 81, 82].includes(c)) {
+                return { label: 'باران بارین', icon: 'fa-cloud-rain text-sky-300', isSnow: false, isFog: false };
+            }
+            if ([95, 96, 99].includes(c)) {
+                return { label: 'برووسی و باران', icon: 'fa-cloud-bolt text-amber-300', isSnow: false, isFog: false };
+            }
+            if ([1, 2, 3].includes(c)) {
+                return { label: 'عەورە و سار', icon: 'fa-cloud-sun text-amber-300', isSnow: false, isFog: false };
+            }
+            return { label: 'ئەسمان ساهییە', icon: 'fa-sun text-amber-300', isSnow: false, isFog: false };
+        }
+
+        // Converts wind degrees into Kurdish directional text
+        function formatWindDirection(deg) {
+            const d = Number(deg || 0);
+            if (d >= 315 || d < 45) return 'باکوور';
+            if (d >= 45 && d < 135) return 'ڕۆژهەلات';
+            if (d >= 135 && d < 225) return 'باشوور';
+            return 'ڕۆژئاڤا';
+        }
+
+        // Renders city selector pills on the weather page
+        function renderWeatherCityPills() {
+            const box = document.getElementById('aw-city-pills');
+            if (!box) return;
+            box.innerHTML = weatherCities.map(c => `
+                <button type="button" onclick="selectWeatherCity('${c.id}')" class="px-3 py-1 rounded-full text-xs font-black transition ${c.id === activeWeatherCityId ? 'bg-white text-[#04255c] shadow' : 'bg-white/15 hover:bg-white/25 text-white'}">
+                    ${c.shortName}
+                </button>
+            `).join('');
+        }
+
+        function escapeHtml(value) {
+            return String(value ?? '').replace(/[&<>"']/g, ch => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            })[ch]);
+        }
+
+        function safeNewsImageUrl(value) {
+            try {
+                const url = new URL(String(value || ''), window.location.href);
+                return url.protocol === 'https:' ? url.href : REAL_PHOTOS.ava_diplomacy;
+            } catch (_) {
+                return REAL_PHOTOS.ava_diplomacy;
+            }
+        }
+
+        // Renders filtered news cards inside #news-grid (supports automatic translation cache)
+        function renderNews(searchQuery = '') {
+            const grid = document.getElementById('news-grid');
+            if (!grid) return;
+            const q = (searchQuery || '').trim().toLowerCase();
+            const langPack = translatedNewsCache[currentLang] || {};
+            const uiDict = SITE_UI_TRANSLATIONS[currentLang] || SITE_UI_TRANSLATIONS.ku_badini;
+
+            const filtered = newsData.filter(item => {
+                const tr = langPack[item.id] || item;
+                const matchCat = currentNewsFilter === 'all'
+                    || item.category === currentNewsFilter
+                    || (currentNewsFilter === 'alhadath' && item.person.includes('الحدث'));
+                const matchSearch = !q
+                    || (tr.title || item.title).toLowerCase().includes(q)
+                    || (tr.summary || item.summary).toLowerCase().includes(q)
+                    || item.title.toLowerCase().includes(q);
+                return matchCat && matchSearch;
+            });
+
+            grid.innerHTML = filtered.map(item => {
+                const tr = langPack[item.id] || item;
+                const imageUrl = escapeHtml(safeNewsImageUrl(item.image));
+                const itemId = Number(item.id) || 0;
+                return `
+                <article onclick="openNewsModal(${itemId})" class="editorial-card rounded-2xl overflow-hidden cursor-pointer flex flex-col justify-between group bg-white">
+                    <div class="relative aspect-[16/10] bg-slate-900 overflow-hidden">
+                        <img src="${imageUrl}" alt="${escapeHtml(tr.title || item.title)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-4 space-y-2 flex-1 flex flex-col justify-between">
+                        <div class="space-y-1.5">
+                            <div class="flex items-center justify-between text-[11px]">
+                                <span class="px-2.5 py-0.5 rounded-md bg-blue-50 text-[#0657e4] font-black">${escapeHtml(tr.catLabel || item.catLabel)}</span>
+                                <span class="text-slate-400 font-bold">${escapeHtml(tr.date || item.date)}</span>
+                            </div>
+                            <h3 class="text-sm sm:text-base font-black text-[#04255c] leading-snug group-hover:text-[#0657e4] transition-colors line-clamp-2">${escapeHtml(tr.title || item.title)}</h3>
+                            <p class="text-xs text-slate-600 leading-relaxed line-clamp-2">${escapeHtml(tr.summary || item.summary)}</p>
+                        </div>
+                        <div class="pt-2.5 border-t border-slate-100 flex items-center justify-between text-[11px] font-extrabold text-[#0657e4]">
+                            <span>${escapeHtml(item.person)}</span>
+                            <span>${escapeHtml(uiDict.readBtn)}</span>
+                        </div>
+                    </div>
+                </article>
+            `;
+            }).join('');
+        }
+
+        // Switches selected city on the weather page
+        window.selectWeatherCity = function(cityId) {
+            activeWeatherCityId = cityId;
+            renderWeatherCityPills();
+            fetchLiveWeather();
+        };
+
+        // Fetches live weather data (with offline/fallback resilience) and highlights Snow & Fog days
+        async function fetchLiveWeather() {
+            const requestId = ++weatherRequestId;
+            const city = weatherCities.find(c => c.id === activeWeatherCityId) || weatherCities[0];
+            const shell = document.getElementById('section-weather');
+            renderWeatherCityPills();
+
+            // Apply real city landmark photo background with graceful fallback
+            if (shell) {
+                shell.style.backgroundImage = `radial-gradient(ellipse at 50% 0%, rgba(30, 41, 59, 0.45) 0%, rgba(15, 23, 42, 0.88) 65%, #0b1120 100%), url('${city.photo}'), url('https://commons.wikimedia.org/wiki/Special:FilePath/Duhok%2C%20Kurdistan%2C%20Iraq.JPG?width=1280')`;
+            }
+
+            const regionEl = document.getElementById('aw-region');
+            const nameEl = document.getElementById('aw-city-name');
+            if (regionEl) regionEl.textContent = city.region;
+            if (nameEl) nameEl.textContent = city.name;
+
+            const dayNames = ['ئێکشەمبی', 'دووشەمبی', 'سێشەمبی', 'چارشەمبی', 'پێنجشەمبی', 'ئەینی', 'شەمبی'];
+
+            try {
+                const url = `https://api.open-meteo.com/v1/forecast?latitude=${city.lat}&longitude=${city.lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,snowfall,weather_code,cloud_cover,surface_pressure,wind_speed_10m,wind_direction_10m&hourly=temperature_2m,weather_code,snowfall,visibility&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,uv_index_max,precipitation_sum,snowfall_sum&forecast_days=10&timezone=auto`;
+                const res = await fetch(url);
+                if (!res.ok) throw new Error('Weather API unavailable');
+                const data = await res.json();
+                if (requestId !== weatherRequestId) return;
+
+                const cur = data.current;
+                const daily = data.daily;
+                const hourly = data.hourly;
+                const curInfo = decodeWeatherWMO(cur.weather_code, cur.snowfall);
+
+                document.getElementById('aw-current-temp').textContent = `${Math.round(cur.temperature_2m)}°`;
+                document.getElementById('aw-hero-icon').className = `fa-solid ${curInfo.icon} text-3xl sm:text-4xl`;
+                document.getElementById('aw-condition').textContent = curInfo.label;
+                document.getElementById('aw-hl').textContent = `H:${Math.round(daily.temperature_2m_max[0])}°  L:${Math.round(daily.temperature_2m_min[0])}°  •  هەستپێکرن: ${Math.round(cur.apparent_temperature)}°`;
+
+                // Sync top header weather pill
+                const hdrCity = document.getElementById('hdr-weather-city');
+                const hdrTemp = document.getElementById('hdr-weather-temp');
+                const hdrCond = document.getElementById('hdr-weather-cond');
+                const hdrHl = document.getElementById('hdr-weather-hl');
+                const hdrIcon = document.getElementById('hdr-weather-icon');
+                const liveBadge = document.getElementById('aw-live-badge');
+                if (hdrIcon) hdrIcon.className = `fa-solid ${curInfo.icon}`;
+                if (liveBadge) liveBadge.textContent = 'سەقایێ ڕاستەوخۆ';
+                if (hdrCity) hdrCity.textContent = city.shortName;
+                if (hdrTemp) hdrTemp.textContent = `${Math.round(cur.temperature_2m)}°`;
+                if (hdrCond) hdrCond.textContent = curInfo.label;
+                if (hdrHl) hdrHl.textContent = `${Math.round(daily.temperature_2m_max[0])}° / ${Math.round(daily.temperature_2m_min[0])}°`;
+
+                // Detailed meteorological cards
+                const visKm = hourly?.visibility?.[0] ? (hourly.visibility[0] / 1000).toFixed(1) : '8.0';
+                const dewApprox = Math.round(cur.temperature_2m - ((100 - cur.relative_humidity_2m) / 5));
+                document.getElementById('aw-detail-wind').textContent = `${Math.round(cur.wind_speed_10m)} km/h`;
+                document.getElementById('aw-detail-wind-dir').textContent = `ئاراستە: ${formatWindDirection(cur.wind_direction_10m)}`;
+                document.getElementById('aw-detail-humidity').textContent = `${cur.relative_humidity_2m}%`;
+                document.getElementById('aw-detail-dew').textContent = `Dew Point: ${dewApprox}°`;
+                document.getElementById('aw-detail-visibility').textContent = `${visKm} km`;
+                document.getElementById('aw-detail-vis-note').textContent = Number(visKm) < 2 ? 'مژا دژوار هەیە' : 'ڕووناهی باشە';
+                document.getElementById('aw-detail-uv').textContent = `${Math.round(daily.uv_index_max[0] || 2)}`;
+                document.getElementById('aw-detail-clouds').textContent = `عەور: ${cur.cloud_cover}%`;
+                document.getElementById('aw-detail-pressure').textContent = `${Math.round(cur.surface_pressure)} hPa`;
+                document.getElementById('aw-detail-precip').textContent = `${cur.precipitation} mm`;
+                document.getElementById('aw-detail-snowfall').textContent = `بەفر: ${cur.snowfall} cm`;
+                document.getElementById('aw-detail-sunrise').textContent = (daily.sunrise[0] || '').split('T')[1] || '07:04';
+                document.getElementById('aw-detail-sunset').textContent = (daily.sunset[0] || '').split('T')[1] || '16:56';
+
+                // Hourly forecast strip (next 8 time slots)
+                const stripEl = document.getElementById('aw-hourly-strip');
+                if (stripEl && hourly?.time) {
+                    const nowIdx = Math.max(0, hourly.time.findIndex(t => new Date(t) >= new Date()));
+                    const slice = Array.from({ length: 8 }, (_, k) => nowIdx + k * 3).filter(idx => idx < hourly.time.length);
+                    stripEl.innerHTML = slice.map((idx, pos) => {
+                        const tStr = pos === 0 ? 'نوکە' : hourly.time[idx].split('T')[1];
+                        const hInfo = decodeWeatherWMO(hourly.weather_code[idx], hourly.snowfall[idx]);
+                        return `
+                            <div class="bg-white/10 rounded-2xl p-2.5 space-y-1 border ${hInfo.isSnow ? 'border-sky-300/60 bg-sky-500/20' : hInfo.isFog ? 'border-amber-300/60 bg-amber-500/20' : 'border-white/10'}">
+                                <div class="text-[11px] font-bold text-sky-200" dir="ltr">${tStr}</div>
+                                <i class="fa-solid ${hInfo.icon} text-base"></i>
+                                <div class="text-sm font-black" dir="ltr">${Math.round(hourly.temperature_2m[idx])}°</div>
+                            </div>
+                        `;
+                    }).join('');
+                }
+
+                // 10-Day forecast with explicit Snow and Fog day detection
+                const snowDates = [];
+                const fogDates = [];
+                const daysEl = document.getElementById('aw-10day-list');
+                if (daysEl && daily?.time) {
+                    daysEl.innerHTML = daily.time.map((dateStr, i) => {
+                        const dt = new Date(dateStr + 'T12:00:00');
+                        const dayLabel = i === 0 ? 'ئەڤرۆ' : i === 1 ? 'سوبەهی' : dayNames[dt.getDay()];
+                        const shortDate = dateStr.slice(5);
+                        const dInfo = decodeWeatherWMO(daily.weather_code[i], daily.snowfall_sum[i]);
+
+                        if (dInfo.isSnow) snowDates.push(`${dayLabel} (${shortDate})`);
+                        if (dInfo.isFog) fogDates.push(`${dayLabel} (${shortDate})`);
+
+                        const rowHighlight = dInfo.isSnow
+                            ? 'bg-sky-500/20 px-3 rounded-xl border border-sky-300/35 my-1'
+                            : dInfo.isFog
+                                ? 'bg-amber-500/20 px-3 rounded-xl border border-amber-300/35 my-1'
+                                : 'px-1';
+
+                        const badgeHtml = dInfo.isSnow
+                            ? `<span class="px-2 py-0.5 rounded-md bg-sky-400/30 text-sky-100 text-[10px] font-black"><i class="fa-solid fa-snowflake mx-1"></i> بەفر (${daily.snowfall_sum[i]} cm)</span>`
+                            : dInfo.isFog
+                                ? `<span class="px-2 py-0.5 rounded-md bg-amber-400/30 text-amber-100 text-[10px] font-black"><i class="fa-solid fa-smog mx-1"></i> مژ</span>`
+                                : '';
+
+                        return `
+                            <div class="py-3 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm ${rowHighlight}">
+                                <div class="flex items-center gap-2 min-w-[125px]">
+                                    <span class="font-black text-white">${dayLabel}</span>
+                                    <span class="text-[11px] font-bold text-sky-200/80" dir="ltr">${shortDate}</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <i class="fa-solid ${dInfo.icon}"></i>
+                                    <span class="text-sky-100 font-bold">${dInfo.label}</span>
+                                    ${badgeHtml}
+                                </div>
+                                <span class="font-black" dir="ltr">${Math.round(daily.temperature_2m_min[i])}° / ${Math.round(daily.temperature_2m_max[i])}°</span>
+                            </div>
+                        `;
+                    }).join('');
+                }
+
+                const snowTextEl = document.getElementById('aw-snow-days-text');
+                const fogTextEl = document.getElementById('aw-fog-days-text');
+                if (snowTextEl) {
+                    snowTextEl.textContent = snowDates.length
+                        ? `ئەگەرێ بەفر بارینێ هەیە ل ڕۆژێن: ${snowDates.join(' ، ')}`
+                        : 'د ١٠ ڕۆژێن بهێت دا چ بەفر بارین ل سەنتەرێ باژێڕی نینە.';
+                }
+                if (fogTextEl) {
+                    fogTextEl.textContent = fogDates.length
+                        ? `ئەگەرێ مژێ هەیە ل ڕۆژێن: ${fogDates.join(' ، ')}`
+                        : 'د ١٠ ڕۆژێن بهێت دا مژا دژوار نینە.';
+                }
+            } catch (_) {
+                if (requestId !== weatherRequestId) return;
+                const fb = city.fallback;
+                const fallbackInfo = fb.snowfall > 0 ? decodeWeatherWMO(71, fb.snowfall) : (fb.vis < 2 ? decodeWeatherWMO(45) : decodeWeatherWMO(3));
+                const hdrCity = document.getElementById('hdr-weather-city');
+                const hdrTemp = document.getElementById('hdr-weather-temp');
+                const hdrCond = document.getElementById('hdr-weather-cond');
+                const hdrHl = document.getElementById('hdr-weather-hl');
+                const hdrIcon = document.getElementById('hdr-weather-icon');
+                const liveBadge = document.getElementById('aw-live-badge');
+                document.getElementById('aw-hero-icon').className = `fa-solid ${fallbackInfo.icon} text-3xl sm:text-4xl`;
+                if (hdrCity) hdrCity.textContent = city.shortName;
+                if (hdrTemp) hdrTemp.textContent = `${fb.temp}°`;
+                if (hdrCond) hdrCond.textContent = fb.cond;
+                if (hdrHl) hdrHl.textContent = `${fb.high}° / ${fb.low}°`;
+                if (hdrIcon) hdrIcon.className = `fa-solid ${fallbackInfo.icon}`;
+                if (liveBadge) liveBadge.textContent = 'داتای ڕاستەوخۆ بەردەست نینە • ژمارەیێن نموونەیی';
+                const hourlyFallback = document.getElementById('aw-hourly-strip');
+                const dailyFallback = document.getElementById('aw-10day-list');
+                if (hourlyFallback) hourlyFallback.innerHTML = '';
+                if (dailyFallback) dailyFallback.innerHTML = '';
+                document.getElementById('aw-current-temp').textContent = `${fb.temp}°`;
+                document.getElementById('aw-condition').textContent = fb.cond;
+                document.getElementById('aw-hl').textContent = `H:${fb.high}°  L:${fb.low}°  •  هەستپێکرن: ${fb.feels}°`;
+                document.getElementById('aw-detail-wind').textContent = `${fb.wind} km/h`;
+                document.getElementById('aw-detail-wind-dir').textContent = `ئاراستە: ${fb.windDir}`;
+                document.getElementById('aw-detail-humidity').textContent = `${fb.humidity}%`;
+                document.getElementById('aw-detail-dew').textContent = `Dew Point: ${fb.dew}°`;
+                document.getElementById('aw-detail-visibility').textContent = `${fb.vis} km`;
+                document.getElementById('aw-detail-uv').textContent = `${fb.uv}`;
+                document.getElementById('aw-detail-clouds').textContent = `عەور: ${fb.clouds}%`;
+                document.getElementById('aw-detail-pressure').textContent = `${fb.pressure} hPa`;
+                document.getElementById('aw-detail-precip').textContent = `${fb.precip} mm`;
+                document.getElementById('aw-detail-snowfall').textContent = `بەفر: ${fb.snowfall} cm`;
+                document.getElementById('aw-detail-sunrise').textContent = fb.sunrise;
+                document.getElementById('aw-detail-sunset').textContent = fb.sunset;
+                const snowTextEl = document.getElementById('aw-snow-days-text');
+                const fogTextEl = document.getElementById('aw-fog-days-text');
+                if (snowTextEl) snowTextEl.textContent = 'فۆرکاستا بەفرێ بێ داتای ڕاستەوخۆ بەردەست نینە.';
+                if (fogTextEl) fogTextEl.textContent = 'فۆرکاستا مژێ بێ داتای ڕاستەوخۆ بەردەست نینە.';
+            }
+        }
+
+        // Closes the full news article modal
+        window.closeNewsModal = function() {
+            document.getElementById('news-modal')?.classList.add('hidden');
+        };
+
+        // Filters news cards by category
+        window.filterNews = function(cat) {
+            currentNewsFilter = cat;
+            document.querySelectorAll('.news-filter-btn').forEach(btn => {
+                btn.classList.remove('bg-[#0657e4]', 'text-white', 'shadow-sm');
+                btn.classList.add('bg-slate-100', 'text-[#04255c]');
+            });
+            const activeTab = document.getElementById(`news-tab-${cat}`);
+            if (activeTab) {
+                activeTab.classList.remove('bg-slate-100', 'text-[#04255c]');
+                activeTab.classList.add('bg-[#0657e4]', 'text-white', 'shadow-sm');
+            }
+            renderNews(document.getElementById('global-search-input')?.value || '');
+        };
+
+        // Toggles expandable search bar in header
+        window.toggleSearchBar = function() {
+            const bar = document.getElementById('header-search-bar');
+            if (!bar) return;
+            bar.classList.toggle('hidden');
+            if (!bar.classList.contains('hidden')) {
+                document.getElementById('global-search-input')?.focus();
+            }
+        };
+
+        // Handles live search filtering across news articles
+        window.handleGlobalSearch = function(val) {
+            renderNews(val);
+        };
+
+        // Toggles mobile navigation drawer
+        window.toggleMobileMenu = function() {
+            document.getElementById('mobile-menu')?.classList.toggle('hidden');
+        };
+
+        // Switches visible main page section and initializes section-specific modules
+        window.switchSection = function(sectionName) {
+            const sections = ['news', 'live', 'history', 'weather', 'prices', 'library', 'ai', 'map'];
+            const hero = document.getElementById('section-hero-breaking');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active', 'bg-white', 'text-[#04255c]', 'shadow');
+            });
+            const activeNav = document.getElementById(`nav-${sectionName}`);
+            if (activeNav && sectionName !== 'live') {
+                activeNav.classList.add('active', 'bg-white', 'text-[#04255c]', 'shadow');
+            }
+
+            if (sectionName === 'all') {
+                if (hero) hero.classList.remove('hidden');
+                sections.forEach(s => {
+                    const el = document.getElementById(`section-${s}`);
+                    if (!el) return;
+                    if (s === 'news') el.classList.remove('hidden');
+                    else el.classList.add('hidden');
+                });
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                return;
+            }
+
+            if (hero) hero.classList.add('hidden');
+            sections.forEach(s => {
+                const el = document.getElementById(`section-${s}`);
+                if (!el) return;
+                if (s === sectionName) el.classList.remove('hidden');
+                else el.classList.add('hidden');
+            });
+
+            if (sectionName === 'live') playLiveChannel(activeChannelId);
+            if (sectionName === 'history') renderHistoryVideos();
+            if (sectionName === 'weather') fetchLiveWeather();
+            if (sectionName === 'library') renderLibrary();
+            if (sectionName === 'map') initLeafletMap();
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        window.openNewsByIndex = function(index) {
+            const item = newsData[index] || newsData[0];
+            if (item) openNewsModal(item.id);
+        };
+
+        // Opens full article reader modal and translates full article body if another language is active
+        async function openNewsModal(id) {
+            const item = newsData.find(n => n.id === id) || newsData[0];
+            const langPack = translatedNewsCache[currentLang] || {};
+            const tr = langPack[item.id] || item;
+
+            document.getElementById('modal-news-img').src = item.image;
+            document.getElementById('modal-news-cat').textContent = tr.catLabel || item.catLabel;
+            document.getElementById('modal-news-person').textContent = item.person;
+            document.getElementById('modal-news-date').textContent = tr.date || item.date;
+            document.getElementById('modal-news-title').textContent = tr.title || item.title;
+            document.getElementById('modal-news-content').textContent = tr.content || item.content;
+            document.getElementById('news-modal').classList.remove('hidden');
+
+            if (currentLang !== 'ku_badini' && (!tr.content || tr.content === item.content)) {
+                const targetName = LANGUAGE_DISPLAY_NAMES[currentLang] || currentLang;
+                document.getElementById('modal-news-content').textContent = '⏳ ...';
+                try {
+                    const translatedBody = await callGeminiFlash(
+                        `Translate this news article accurately into ${targetName}. Output ONLY the translated article text:\n\n${item.content}`,
+                        `You are a professional newsroom translator. Translate accurately into ${targetName}.`
+                    );
+                    if (!translatedNewsCache[currentLang]) translatedNewsCache[currentLang] = {};
+                    translatedNewsCache[currentLang][item.id] = { ...(translatedNewsCache[currentLang][item.id] || {}), content: translatedBody };
+                    document.getElementById('modal-news-content').textContent = translatedBody;
+                } catch (_) {
+                    document.getElementById('modal-news-content').textContent = item.content;
+                }
+            }
+        }
+
+        // News articles dataset (AVA News + Latest Al Hadath News Feed)
+        let newsData = [
+            {
+                id: 3001,
+                category: 'iraq_kurdistan',
+                catLabel: 'کوردستان و عێراق • الحدث',
+                image: REAL_PHOTOS.ava_diplomacy,
+                person: 'الحدث & AVA News • هەولێر و بەغدا',
+                date: 'ئەڤرۆ • AL HADATH & AVA',
+                title: 'ڤیتۆ ژ کوردستانێ ل سەر مەرجێ زەیدی بۆ ئینانا لەشکەری و نەرمی د دۆسیەیا دەروازە و داهاتێ نەفتێ دا',
+                summary: 'پشتی گەڕا دووێ یا پێنج دەمژمێری ل بەغدا ب پشکداریا هناردیێ ئەمریکا تۆم براک، هەرێم ڕەت دکەت لەشکەرێ عێراقێ بهێتە سەر سنوورێن نیڤدەولەتی، لێ نەرمی د پرسا دەروازەیان دا نیشان ددەت.',
+                content: 'ل دویڤ ژێدەرێن الحدث و العربیة، پشتی گەڕا دووێ یا دانوستاندنێن ناڤبەرا هەولێر و بەغدا ل سەر ئاستێ بلند ب پشکداریا مەسروور بارزانی، بافل تاڵەبانی و هناردیێ ئەمریکا تۆم براک کو پتر ژ ٥ دەمژمێران ڤەکێشا، هەرێما کوردستانێ ڤیتۆ و ڕەتکرنا خۆ یا تەمام ل سەر داخوازا زەیدی بۆ بەلاڤکرنا لەشکەرێ عێراقێ ل سەر سنوورێن نیڤدەولەتی دووپات کر، لێ د هەمان دەم دا نەرمیەک ل سەر ڕێکخستنا دەروازەیێن سنووری و ڕادەستکرنا داهاتێن نەفتێ هەیە و گەڕا سێیێ دێ هێتە کرن.'
+            },
+            {
+                id: 4001,
+                category: 'alhadath',
+                catLabel: 'الحدث • جیهان و واشنتۆن',
+                image: REAL_PHOTOS.ava_whitehouse,
+                person: 'الحدث • Al Hadath News',
+                date: 'ئەڤرۆ • AL HADATH',
+                title: 'دیدارا چاڤەڕێکری یا ناڤبەرا ترەمپ و ئایزنکۆت د ناڤ ئاڵۆزیێن دگەل ئێرانێ دا و دەستنیشانکرنا نیتسان ئالۆن بۆ ئاسایشا نەتەوەیی',
+                summary: 'دۆسیێن ئێران، غەززە و بەرفرەهکرنا ڕێککەفتنێن ئەبراهام د سەرێ کارنامەیا دیدارا ترەمپ و ئایزنکۆت دانە.',
+                content: 'ل دویڤ نووچەیێن الحدث، ئامادەکاری بۆ دیدارا چاڤەڕێکری د ناڤبەرا دۆناڵد ترەمپ و سەرۆکوەزیرانێ ئیسرائیلێ گادی ئایزنکۆت دهێنە کرن د ناڤ بلندبوونا گرژیان دگەل ئێرانێ دا. د هەمان دەم دا ئایزنکۆت بڕیار دایە لیوایێ یەدەگ نیتسان ئالۆن وەک سەرۆکێ جڤاتا ئاسایشا نەتەوەیی دەستنیشان بکەت.'
+            },
+            {
+                id: 4002,
+                category: 'alhadath',
+                catLabel: 'الحدث • G20 فلۆریدا',
+                image: REAL_PHOTOS.ava_summit,
+                person: 'الحدث • Al Hadath News',
+                date: 'ئەڤرۆ • AL HADATH',
+                title: 'سەرۆکێ چینێ گەهشتە فلۆریدا بۆ لوتکەیا G20.. دۆسیێن ئاڵۆز و دانوستاندنێن ژیریا دەستکرد ل بەر سینگێ دیدارا دگەل ترەمپ دانە',
+                summary: 'شی جین پینگ گەهشتە ویلایەتا فلۆریدا یا ئەمریکا و بەریا لوتکەیێ دانوستاندنێن تایبەت ب مەترسیێن ژیریا دەستکرد تووشی ئاستەنگان بووینە.',
+                content: 'سەرۆکێ چینێ شی جین پینگ گەهشتە ویلایەتا فلۆریدا یا ئەمریکا بۆ پشکداریکرن د لوتکەیا سەرکردەیێن گرووپێ بیست (G20) و کۆمبوونا دوولایەن دگەل دۆناڵد ترەمپ. ل دویڤ ڕاپۆرتێن الحدث، هەولێن ئەمریکا و چینێ بۆ دەستپێکرنا دیالۆگەکا هەڤپشک ل سەر مەترسیێن ژیریا دەستکرد بەریا لوتکەیێ تووشی ئاستەنگێن نوو بووینە.'
+            },
+            {
+                id: 4003,
+                category: 'alhadath',
+                catLabel: 'الحدث • ئۆکراینا و ڕووسیا',
+                image: REAL_PHOTOS.ava_diplomacy,
+                person: 'الحدث • Al Hadath News',
+                date: 'ئەڤرۆ • AL HADATH',
+                title: 'هێرشێن بەردەوام یێن ڕووسیا تۆڕا کارەبا ئۆکراینا دکەنە ئارمانج و زێلێنسکی داخواز دکەت لوتکەیا G20 پشتگوهـ نەئێخیت',
+                summary: 'وەزارەتا بەرگرییا ڕووسیا لێدانا وێستگەهێن وزەیێ ل ترنۆپل، دنیپڕۆ و ڤینیتسا ڕادگەهینیت و گەنگەشە ل سەر پێشنیازا ئاگربەستێ د جەژنان دا هەیە.',
+                content: 'وەزارەتا بەرگرییا ڕووسیا ڕاگەهاند کو هێزێن وان وێستگەهێن بەرهەمئینانا وزە و کارەبێ ل دەڤەرێن ترنۆپل، دنیپڕۆ و ڤینیتسا یێن ئۆکراینا کرینە ئارمانج. ژ لایێ خۆ ڤە ڤۆلۆدیمیر زێلێنسکی دگەل سەرکردەیێن ئۆرۆپی گەنگەشەیا پێشنیازەکا ئەمریکا بۆ ئاگربەستێ د دەمێ جەژنان دا دکەت و داخواز ژ بەشداربوویێن G20 دکەت هێرشێن مۆسکۆ پشتگوهـ نەئێخن.'
+            },
+            {
+                id: 4004,
+                category: 'alhadath',
+                catLabel: 'الحدث • سووریا و لیبیا',
+                image: REAL_PHOTOS.ava_hormuz,
+                person: 'الحدث • Al Hadath News',
+                date: 'ئەڤرۆ • AL HADATH',
+                title: 'دوو ئۆپەراسیۆن دژی داعش ل سووریا و سەردانا وەزیرێ دەرڤە یێ ئێرانێ عەباس عەراقچی بۆ تەرابلوسا لیبیا',
+                summary: 'دەستهەلاتێن سووریا هوورکاریێن دوو ئۆپەراسیۆنێن ئەمنی دژی داعش ڕادگەهینن و عەراقچی ب شاندەکێ سیاسی و ئابووری گەهشتە لیبیا.',
+                content: 'دەستهەلاتێن سووریا ڕاگەهاند کو د دوو ئۆپەراسیۆنێن جودا دا دژی چەکدارێن داعش، ئەندامەکێ هێزێن ئەمنی گیانێ خۆ ژ دەست دایە و چەندین چەکدار هاتینە ژناڤبرن. ژ لایەکی دی ڤە وەزیرێ دەرڤە یێ ئێرانێ عەباس عەراقچی ب سەرۆکاتیا شاندەکێ سیاسی و ئابووری گەهشتە تەرابلوسا پایتەختێ لیبیا.'
+            },
+            {
+                id: 4005,
+                category: 'alhadath',
+                catLabel: 'الحدث • کەنداو و سوودان',
+                image: REAL_PHOTOS.ava_diplomacy,
+                person: 'الحدث • Al Hadath News',
+                date: 'ئەڤرۆ • AL HADATH',
+                title: 'ئەمیندارێ جڤاتا هەڤکارییا کەنداڤی داخواز ژ ئێکەتیا ئۆرۆپا دکەت حوسیان وەک ڕێکخراوا تیرۆریستی بناسینیت و گەنگەشە ل خەرتووم',
+                summary: 'تەکەز ل سەر بەرفرەهکرنا هەڤپشکیا بەرگریێ د ناڤبەرا کەنداڤی و ئۆرۆپا دا دهێتە کرن و هناردیێ نەتەوەیێن ئێکگرتی ل خەرتووم دگەل بورهان کۆمبوو.',
+                content: 'ئەمیندارێ گشتی یێ جڤاتا هەڤکارییا کەنداڤی داخواز ژ ئێکەتیا ئۆرۆپا کر کو میلیشیا حوسی وەک ڕێکخراوەکا تیرۆریستی پۆلین بکەت و هەڤپشکیا بەرگریێ بەرفرەهـ بکەت. د هەمان دەم دا ل خەرتووم سەرۆکێ جڤاتا سەروەریا سوودانێ عەبدولفەتاح بورهان دگەل هناردیێ تایبەت یێ نەتەوەیێن ئێکگرتی ڕەوشا شەڕی گەنگەشە کر.'
+            },
+            {
+                id: 3006,
+                category: 'iraq_kurdistan',
+                catLabel: 'دهۆک و پرۆژەیێ ڕووناکی',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Duhok%2C%20Kurdistan%2C%20Iraq.JPG?width=1280',
+                person: 'نڤیسینگەها AVA Media ل دهۆکێ • ٢٠٢٦',
+                date: 'شوبات ٢٠٢٦ • AVA NEWS',
+                title: 'پرۆژەیێ کارەبا ٢٤ دەمژمێری (ڕووناکی) ل دهۆکێ و هەرێمێ گەهشتە ٤.٥ ملیۆن سوودمەندان',
+                summary: 'ب سەرپەرشتیا نڤیسینگەها AVA Media ل دهۆکێ و زانکۆیا دهۆکێ، پەنەلەکێ تایبەت ل سەر سەرکەفتنا پرۆژەیێ کارەبا ٢٤ دەمژمێری هاتە سازکرن.',
+                content: 'ل دویڤ داتایێن فەرمی یێن د پەنەلێ تایبەت یێ AVA Media ل دهۆکێ دا هاتینە بەلاڤکرن، پرۆژەیێ کارەبا ٢٤ دەمژمێری (ڕووناکی) کو ل نیسانا ٢٠٢٥ ژ تاخێ سەرهلدان ل دهۆکێ دەستپێکربوو، نوکە گەهشتییە ٤.٥ ملیۆن وەلاتیان ل هەر چار پارێزگەهێن هەرێمێ و ئیدارەیێن سەربەخۆ، و پتر ژ ٥٠٪ یا بەشداربوویان مەهانە کێمتر ژ ٢٨ هزار دیناران ددەن.'
+            },
+            {
+                id: 3007,
+                category: 'iraq_kurdistan',
+                catLabel: 'بەرنامەیێن AVA • کولتوور و گەشت',
+                image: REAL_PHOTOS.ava_erbil,
+                person: 'AVA Media • شاڵ و ڕەسووکە',
+                date: 'ئەڤرۆ • AVA TV',
+                title: 'بەرنامەیێن مۆری ئاڤا، شاڵ و ڕەسووکە لێرەیە گەشتێن مەیدانی ل شنگال، وەرتێ و هەرمۆتە پێشکێش دکەن',
+                summary: 'تیمێن مەیدانی یێن AVA Media ژیانا خەلکێ گوند و باژێڕێن کوردستانێ و پرسێن جڤاکی د بەرنامەیێن نوو دا ڤەدگوهێزن.',
+                content: 'بەرنامەیێن مۆری ئاڤا، شاڵ و ڕەسووکە لێرەیە ل سەر شاشەیا AVA Media بەردەوامن ل سەر رووماڵکرنا پرسێن خزمەتگوزاری، کولتوورێ ڕەسەن یێ کوردەواری و پێکڤەژیانا ئایینی ل شنگال، وەرتێ، هەرمۆتە و دەڤەرێن جودا یێن کوردستانێ.'
+            },
+            {
+                id: 3008,
+                category: 'iraq_kurdistan',
+                catLabel: 'خزمەتگوزاری • AVA News',
+                image: REAL_PHOTOS.ava_erbil,
+                person: 'بە ڕزگار بڵێ و ڕێشۆ شۆ • AVA',
+                date: 'ئەڤرۆ • AVA TV',
+                title: 'بەدواداچوونا ڕاستەوخۆ بۆ کێشەیێن کارەب، دەرمانخانە و خزمەتگوزاریێن گشتی ل پارێزگەهان',
+                summary: 'بەرنامەیێن ڕاستەوخۆ یێن AVA دەنگێ هاوولاتیان دگەهیننە لایەنێن پەیوەندیدار بۆ چارەسەرکرنا گرفتێن ڕۆژانە.',
+                content: 'د بەرنامەیێن بە ڕزگار بڵێ و ڕێشۆ شۆ دا، ڕۆژانە ب شێوەیەکێ ڕاستەوخۆ بەدواداچوون بۆ ئاریشەیێن هاوولاتیان د بوارێن ساخلەمی، دەرمانخانە، کارەب و رێگاوبانان دا دهێتە کرن.'
+            },
+            {
+                id: 3009,
+                category: 'iraq_kurdistan',
+                catLabel: 'دراما و هونەر • AVA',
+                image: REAL_PHOTOS.ava_erbil,
+                person: 'AVA Drama • گەوهەر و خوشکەکانی',
+                date: 'ئەڤرۆ • AVA TV',
+                title: 'زنجیرە درامایا گەوهەر و خوشکەکانی پتر ژ ملیۆنەک بینەر د ئەڵقەیان دا تۆمار دکەت',
+                summary: 'بەرهەمێ درامی یێ کوردی ل سەر شاشەیا AVA کارڤەدانەکا مەزن د ناڤ بینەران دا دروست کرییە.',
+                content: 'زنجیرە درامایا کوردی یا گەوهەر و خوشکەکانی کو ژ بەرهەمێن AVA Media یە، ب چیرۆکەکا جڤاکی یا کاریگەر و نواندنا ئەکتەرێن دیار یێن کوردستانێ، بوویە ئێک ژ پر بینەرترین بەرهەمێن تەلەڤزیۆنی.'
+            }
+        ];
+
+        // Language labels and full UI dictionaries for instant multi-language switching
+        const LANGUAGE_DISPLAY_NAMES = {
+            ku_badini: 'Kurdish Badini (کوردیا بادینی)',
+            ku_sorani: 'Kurdish Sorani (کوردیی سۆرانی)',
+            ar: 'Arabic (العربية)',
+            en: 'English',
+            tr: 'Turkish (Türkçe)',
+            fr: 'French (Français)',
+            fa: 'Persian (فارسی)',
+            ru: 'Russian (Русский)',
+            zh: 'Chinese (中文)'
+        };
+
+        const SITE_UI_TRANSLATIONS = {
+            ku_badini: {
+                navAll: 'سەرەکی', navNews: 'نووچە', navPrograms: 'بەرنامە', navHistory: 'ڤیدیۆیێن مێژوویی',
+                navLive: 'پەخشێ ڕاستەوخۆ', navAi: 'وەرگێڕ و AI', navPrices: 'ئابووری', navWeather: 'سەقا',
+                navLibrary: 'پەرتووک', navMap: 'نەخشە', breaking: 'هەواڵێ بهەز', secNews: 'دووماهیک نووچەیێن ئەڤرۆ • NEW News',
+                tabAll: 'هەمی', tabKurdistan: 'کوردستان و عێراق', tabWorld: 'جیهان', tabRegion: 'دەڤەر',
+                refresh: 'نووکرن', readBtn: 'خواندن ←', readMore: 'خواندنا تەمام ←', specialFile: 'دۆسیا تایبەت',
+                searchPlaceholder: 'ل ناڤ نووچەیێن NEW News بگەڕێ...'
+            },
+            ku_sorani: {
+                navAll: 'سەرەکی', navNews: 'هەواڵەکان', navPrograms: 'بەرنامەکان', navHistory: 'ڤیدیۆ مێژووییەکان',
+                navLive: 'پەخشی ڕاستەوخۆ', navAi: 'وەرگێڕ و AI', navPrices: 'ئابووری', navWeather: 'کەشوهەوا',
+                navLibrary: 'کتێبخانە', navMap: 'نەخشە', breaking: 'هەواڵی بەپەلە', secNews: 'دوایین هەواڵەکانی ئەمڕۆ • NEW News',
+                tabAll: 'هەمووی', tabKurdistan: 'کوردستان و عێراق', tabWorld: 'جیهان', tabRegion: 'ناوچەکە',
+                refresh: 'نوێکردنەوە', readBtn: 'خوێندنەوە ←', readMore: 'خوێندنەوەی تەواو ←', specialFile: 'دۆسیەی تایبەت',
+                searchPlaceholder: 'لە ناو هەواڵەکانی NEW News بگەڕێ...'
+            },
+            ar: {
+                navAll: 'الرئيسية', navNews: 'الأخبار', navPrograms: 'البرامج', navHistory: 'وثائقيات وتاريخ',
+                navLive: 'البث المباشر', navAi: 'المترجم و AI', navPrices: 'الاقتصاد', navWeather: 'الطقس',
+                navLibrary: 'المكتبة', navMap: 'الخريطة', breaking: 'عاجل', secNews: 'آخر أخبار اليوم • NEW News',
+                tabAll: 'الكل', tabKurdistan: 'كردستان والعراق', tabWorld: 'العالم', tabRegion: 'الإقليم',
+                refresh: 'تحديث', readBtn: 'اقرأ ←', readMore: 'قراءة التفاصيل ←', specialFile: 'ملف خاص',
+                searchPlaceholder: 'ابحث في أخبار NEW News...'
+            },
+            en: {
+                navAll: 'Home', navNews: 'News', navPrograms: 'Programs', navHistory: 'Documentaries',
+                navLive: 'Live TV', navAi: 'Translator & AI', navPrices: 'Economy', navWeather: 'Weather',
+                navLibrary: 'Library', navMap: 'Map', breaking: 'BREAKING', secNews: 'Today\'s Top Headlines • NEW News',
+                tabAll: 'All', tabKurdistan: 'Kurdistan & Iraq', tabWorld: 'World', tabRegion: 'Region',
+                refresh: 'Refresh', readBtn: 'Read →', readMore: 'Read Full Story →', specialFile: 'Special Dossier',
+                searchPlaceholder: 'Search NEW News headlines...'
+            },
+            tr: {
+                navAll: 'Ana Sayfa', navNews: 'Haberler', navPrograms: 'Programlar', navHistory: 'Belgeseller',
+                navLive: 'Canlı Yayın', navAi: 'Çeviri & AI', navPrices: 'Ekonomi', navWeather: 'Hava Durumu',
+                navLibrary: 'Kütüphane', navMap: 'Harita', breaking: 'SON DAKİKA', secNews: 'Günün Son Haberleri • NEW News',
+                tabAll: 'Tümü', tabKurdistan: 'Kürdistan & Irak', tabWorld: 'Dünya', tabRegion: 'Bölge',
+                refresh: 'Yenile', readBtn: 'Oku →', readMore: 'Tamamını Oku →', specialFile: 'Özel Dosya',
+                searchPlaceholder: 'NEW News haberlerinde ara...'
+            },
+            fr: {
+                navAll: 'Accueil', navNews: 'Actualités', navPrograms: 'Programmes', navHistory: 'Documentaires',
+                navLive: 'En Direct', navAi: 'Traducteur & IA', navPrices: 'Économie', navWeather: 'Météo',
+                navLibrary: 'Bibliothèque', navMap: 'Carte', breaking: 'URGENT', secNews: 'Dernières Actualités • NEW News',
+                tabAll: 'Tout', tabKurdistan: 'Kurdistan & Irak', tabWorld: 'Monde', tabRegion: 'Région',
+                refresh: 'Actualiser', readBtn: 'Lire →', readMore: 'Lire l\'article →', specialFile: 'Dossier Spécial',
+                searchPlaceholder: 'Rechercher dans NEW News...'
+            },
+            fa: {
+                navAll: 'صفحه اصلی', navNews: 'اخبار', navPrograms: 'برنامه‌ها', navHistory: 'مستندهای تاریخی',
+                navLive: 'پخش زنده', navAi: 'مترجم و هوش مصنوعی', navPrices: 'اقتصاد', navWeather: 'آب‌وهوا',
+                navLibrary: 'کتابخانه', navMap: 'نقشه', breaking: 'خبر فوری', secNews: 'آخرین اخبار امروز • NEW News',
+                tabAll: 'همه', tabKurdistan: 'کوردستان و عراق', tabWorld: 'جهان', tabRegion: 'منطقه',
+                refresh: 'به‌روزرسانی', readBtn: 'مطالعه ←', readMore: 'مطالعه کامل ←', specialFile: 'پرونده ویژه',
+                searchPlaceholder: 'جستجو در اخبار NEW News...'
+            },
+            ru: {
+                navAll: 'Главная', navNews: 'Новости', navPrograms: 'Программы', navHistory: 'Документальные',
+                navLive: 'Прямой эфир', navAi: 'Переводчик и ИИ', navPrices: 'Экономика', navWeather: 'Погода',
+                navLibrary: 'Библиотека', navMap: 'Карта', breaking: 'СРОЧНО', secNews: 'Главные новости дня • NEW News',
+                tabAll: 'Все', tabKurdistan: 'Курдистан и Ирак', tabWorld: 'Мир', tabRegion: 'Регион',
+                refresh: 'Обновить', readBtn: 'Читать →', readMore: 'Читать полностью →', specialFile: 'Спецдосье',
+                searchPlaceholder: 'Поиск по новостям NEW News...'
+            },
+            zh: {
+                navAll: '首页', navNews: '新闻', navPrograms: '节目', navHistory: '历史纪录片',
+                navLive: '直播电视', navAi: '翻译与AI', navPrices: '经济市场', navWeather: '天气预报',
+                navLibrary: '数字图书馆', navMap: '互动地图', breaking: '突发新闻', secNews: '今日最新头条 • NEW News',
+                tabAll: '全部', tabKurdistan: '库尔德斯坦与伊拉克', tabWorld: '国际新闻', tabRegion: '中东地区',
+                refresh: '刷新', readBtn: '阅读 →', readMore: '阅读全文 →', specialFile: '特别专题',
+                searchPlaceholder: '搜索 NEW News 新闻...'
+            }
+        };
+
+        // Cache storing translated news articles keyed by language code -> article id
+        const translatedNewsCache = { ku_badini: {} };
+
+        // Updates static UI labels, navigation, hero cards, ticker, and news feed when language changes
+        function applySiteUiLanguage(lang) {
+            const d = SITE_UI_TRANSLATIONS[lang] || SITE_UI_TRANSLATIONS.ku_badini;
+            const setTxt = (id, val) => { const el = document.getElementById(id); if (el && val) el.textContent = val; };
+
+            setTxt('nav-all', d.navAll);
+            setTxt('nav-news', d.navNews);
+            setTxt('nav-programs', d.navPrograms);
+            setTxt('nav-history-label', d.navHistory);
+            setTxt('nav-live-label', d.navLive);
+            setTxt('nav-ai', d.navAi);
+            setTxt('nav-prices', d.navPrices);
+            setTxt('nav-weather', d.navWeather);
+            setTxt('nav-library', d.navLibrary);
+            setTxt('nav-map', d.navMap);
+            setTxt('ticker-breaking-label', d.breaking);
+            setTxt('ticker-live-btn-label', d.navLive);
+            setTxt('sec-news-title', d.secNews);
+            setTxt('news-tab-all', d.tabAll);
+            setTxt('news-tab-iraq_kurdistan', d.tabKurdistan);
+            setTxt('news-tab-diplomacy', d.tabWorld);
+            setTxt('news-tab-arabic_live', d.tabRegion);
+            setTxt('hero-special-file-label', d.specialFile);
+            setTxt('hero-read-more-label', d.readMore);
+
+            const searchInp = document.getElementById('global-search-input');
+            if (searchInp) searchInp.placeholder = d.searchPlaceholder;
+        }
+
+        // Updates hero breaking cards and ticker items from translated news cache
+        function syncHeroAndTickerWithLanguage(lang) {
+            if (!newsData.length) return;
+            const pack = translatedNewsCache[lang] || {};
+            const getItem = index => newsData[index] || newsData[0];
+            const n0 = pack[getItem(0).id] || getItem(0);
+            const n1 = pack[getItem(1).id] || getItem(1);
+            const n2 = pack[getItem(2).id] || getItem(2);
+            const n4 = pack[getItem(4).id] || getItem(4);
+
+            const setTxt = (id, val) => { const el = document.getElementById(id); if (el && val) el.textContent = val; };
+            const heroImage = document.getElementById('hero-news-image');
+            if (heroImage) {
+                heroImage.src = safeNewsImageUrl(n0.image);
+                heroImage.alt = n0.title || '';
+            }
+            setTxt('hero-breaking-label', n0.catLabel || newsData[0].catLabel);
+            setTxt('hero-news-headline', n0.title || newsData[0].title);
+            setTxt('hero-news-summary', n0.summary || newsData[0].summary);
+
+            setTxt('hero-sec-cat', n1.catLabel || newsData[1].catLabel);
+            setTxt('hero-sec-title', n1.title || newsData[1].title);
+            setTxt('hero-sec-summary', n1.summary || newsData[1].summary);
+
+            setTxt('hero-side1-cat', n2.catLabel || newsData[2].catLabel);
+            setTxt('hero-side1-title', n2.title || newsData[2].title);
+
+            setTxt('hero-side2-cat', n4.catLabel || newsData[4].catLabel);
+            setTxt('hero-side2-title', n4.title || newsData[4].title);
+
+            const tickerTrack = document.getElementById('ava-ticker-track');
+            if (tickerTrack) {
+                const tickerSource = [newsData[0], newsData[1], newsData[2], newsData[4]].filter(Boolean);
+                const tickerItems = [...tickerSource, ...tickerSource].map(item => {
+                    const tr = pack[item.id] || item;
+                    const itemId = Number(item.id) || 0;
+                    return `<button type="button" onclick="openNewsModal(${itemId})" class="hover:text-[#0657e4] transition shrink-0">• ${escapeHtml(tr.title || item.title)}</button>`;
+                });
+                tickerTrack.innerHTML = tickerItems.join('');
+            }
+        }
+
+        // Switches entire site UI and dynamically translates all news articles into the chosen language
+        window.changeLanguage = async function(lang) {
+            currentLang = lang;
+            const isLtr = ['en', 'tr', 'fr', 'ru', 'zh'].includes(lang);
+            document.documentElement.dir = isLtr ? 'ltr' : 'rtl';
+            document.documentElement.lang = lang;
+
+            applySiteUiLanguage(lang);
+
+            if (lang === 'ku_badini') {
+                syncHeroAndTickerWithLanguage('ku_badini');
+                renderNews(document.getElementById('global-search-input')?.value || '');
+                return;
+            }
+
+            if (translatedNewsCache[lang] && Object.keys(translatedNewsCache[lang]).length >= newsData.length) {
+                syncHeroAndTickerWithLanguage(lang);
+                renderNews(document.getElementById('global-search-input')?.value || '');
+                return;
+            }
+
+            const pill = document.getElementById('lang-translating-pill');
+            if (pill) pill.classList.remove('hidden');
+
+            try {
+                const targetName = LANGUAGE_DISPLAY_NAMES[lang] || lang;
+                const compactArticles = newsData.map(n => ({
+                    id: n.id,
+                    catLabel: n.catLabel,
+                    date: n.date,
+                    title: n.title,
+                    summary: n.summary
+                }));
+
+                const prompt = `Translate the following JSON array of news headlines and summaries into ${targetName}. Keep every "id" exact and return ONLY valid JSON array with keys: id, catLabel, date, title, summary.\n\n${JSON.stringify(compactArticles)}`;
+                const rawJson = await callGeminiFlash(
+                    prompt,
+                    `You are a professional newsroom translator. Output strictly valid JSON array without markdown code fences, translated into ${targetName}.`
+                );
+
+                const cleaned = rawJson.replace(/^```json\s*/i, '').replace(/```\s*$/i, '').trim();
+                const parsed = JSON.parse(cleaned);
+                if (Array.isArray(parsed)) {
+                    if (!translatedNewsCache[lang]) translatedNewsCache[lang] = {};
+                    parsed.forEach(entry => {
+                        if (entry && entry.id) {
+                            translatedNewsCache[lang][entry.id] = entry;
+                        }
+                    });
+                }
+            } catch (_) {
+                // Keep original headlines gracefully if translation API is temporarily unreachable
+            } finally {
+                if (pill) pill.classList.add('hidden');
+                syncHeroAndTickerWithLanguage(lang);
+                renderNews(document.getElementById('global-search-input')?.value || '');
+            }
+        };
+
+        // Plays selected HLS or YouTube live TV stream with automatic YouTube fallback if stream is geo-restricted
+        function playLiveChannel(channelId) {
+            activeChannelId = channelId;
+            const ch = liveChannels.find(c => c.id === channelId) || liveChannels[0];
+            const badge = document.getElementById('active-channel-badge');
+            const video = document.getElementById('insite-live-video');
+            const ytFrame = document.getElementById('insite-live-youtube');
+            if (badge) badge.textContent = `${ch.name} • LIVE`;
+            renderChannelList();
+
+            if (liveHlsInstance) {
+                liveHlsInstance.destroy();
+                liveHlsInstance = null;
+            }
+
+            const switchToYouTubeFallback = (ytId) => {
+                if (!ytFrame || !ytId) return;
+                if (video) {
+                    video.pause();
+                    video.classList.add('hidden');
+                }
+                ytFrame.classList.remove('hidden');
+                ytFrame.src = `https://www.youtube.com/embed/${ytId}?autoplay=1&rel=0&playsinline=1`;
+            };
+
+            if (ch.type === 'youtube' && ytFrame) {
+                switchToYouTubeFallback(ch.youtubeId);
+                return;
+            }
+
+            if (ytFrame) {
+                ytFrame.src = '';
+                ytFrame.classList.add('hidden');
+            }
+            if (!video) return;
+            video.classList.remove('hidden');
+
+            if (window.Hls && Hls.isSupported()) {
+                liveHlsInstance = new Hls();
+                liveHlsInstance.loadSource(ch.stream);
+                liveHlsInstance.attachMedia(video);
+                liveHlsInstance.on(Hls.Events.MANIFEST_PARSED, () => video.play().catch(() => {}));
+                liveHlsInstance.on(Hls.Events.ERROR, (_, data) => {
+                    if (data && data.fatal && ch.fallbackYt) {
+                        liveHlsInstance.destroy();
+                        liveHlsInstance = null;
+                        switchToYouTubeFallback(ch.fallbackYt);
+                    }
+                });
+            } else {
+                video.src = ch.stream;
+                video.onerror = () => {
+                    if (ch.fallbackYt) switchToYouTubeFallback(ch.fallbackYt);
+                };
+            }
+        }
+
+        // Filters live TV channels between All, Kurdish, and Arabic
+        window.filterLiveChannels = function(group) {
+            currentChannelFilter = group;
+            document.querySelectorAll('.ch-filter-btn').forEach(btn => {
+                btn.classList.remove('bg-[#0657e4]', 'text-white', 'shadow-sm');
+                btn.classList.add('bg-slate-100', 'text-[#04255c]');
+            });
+            const activeBtn = document.getElementById(`ch-filter-${group}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('bg-slate-100', 'text-[#04255c]');
+                activeBtn.classList.add('bg-[#0657e4]', 'text-white', 'shadow-sm');
+            }
+            renderChannelList();
+        };
+
+        // Renders selectable live TV channel buttons with Kurdish/Arabic group badges
+        function renderChannelList() {
+            const list = document.getElementById('channel-list');
+            if (!list) return;
+            const visibleChannels = liveChannels.filter(ch => currentChannelFilter === 'all' || ch.group === currentChannelFilter);
+            list.innerHTML = visibleChannels.map(ch => {
+                const isActive = ch.id === activeChannelId;
+                const groupTag = ch.group === 'arabic' ? 'عەرەبی' : 'کوردی';
+                return `
+                    <button type="button" onclick="playLiveChannel('${ch.id}')" class="p-3.5 rounded-2xl border text-right transition flex flex-col justify-between gap-1.5 ${isActive ? 'bg-[#0657e4] text-white border-[#0657e4] shadow-md' : 'bg-white hover:bg-blue-50 text-[#04255c] border-slate-200'}">
+                        <div class="flex items-center justify-between gap-1">
+                            <span class="px-2 py-0.5 rounded-md text-[10px] font-black ${isActive ? 'bg-white/20 text-white' : (ch.group === 'arabic' ? 'bg-amber-100 text-amber-800' : 'bg-sky-100 text-sky-800')}">${groupTag}</span>
+                            <span class="w-2 h-2 rounded-full ${isActive ? 'bg-white animate-ping' : 'bg-rose-500'}"></span>
+                        </div>
+                        <div class="text-xs sm:text-sm font-black">${ch.name}</div>
+                        <div class="text-[11px] font-bold opacity-80">${ch.lang}</div>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        // Renders live audio radio station buttons
+        function renderRadioStations() {
+            const list = document.getElementById('radio-station-list');
+            if (!list) return;
+            const radios = [
+                { name: 'ڕادیۆیا ڕووداو • Rudaw Radio', url: 'https://svs.itworkscdn.net/rudawradio/rudawradio.smil/playlist.m3u8' },
+                { name: 'ڕادیۆیا سپێدە • Speda Radio', url: 'https://live.channel8.com/Channel8-Kurdish/tracks-a1/index.fmp4.m3u8' },
+                { name: 'العربية FM • Al Arabiya Radio', url: 'https://fm.alarabiya.net/alarabiya/alarabiya.stream/playlist.m3u8' },
+                { name: 'مونت كارلو الدولية', url: 'https://montecarlodoualiya128k.ice.infomaniak.ch/mc-doualiya.mp3' },
+                { name: 'فرانس 24 عربي راديو', url: 'https://france24.ice.infomaniak.ch/france24-ar.mp3' },
+                { name: 'الجزيرة بودكاست وراديو', url: 'https://live-hls-audio-web-aja.getaj.net/VOICE-AJA/index.m3u8' }
+            ];
+            list.innerHTML = radios.map(r => `
+                <button type="button" onclick="const a=document.getElementById('insite-news-radio-audio'); a.src='${r.url}'; a.play().catch(()=>{});" class="p-3.5 rounded-2xl bg-white hover:bg-blue-50 border border-slate-200 text-right font-black text-xs text-[#04255c]">
+                    <i class="fa-solid fa-radio text-[#0657e4] mx-1"></i> ${r.name}
+                </button>
+            `).join('');
+        }
+
+        // Renders historical documentary cards from @Badr3 and @samehsanad and switches embedded YouTube video
+        function renderHistoryVideos() {
+            const grid = document.getElementById('history-videos-grid');
+            const iframe = document.getElementById('history-youtube-iframe');
+            if (!grid) return;
+            const vids = [
+                { id: 'WeE5waUxeXU', title: 'قصة راسبوتين - الراهب الروسي الذي يشفي المرضى ويتنبأ بالمستقبل | بدر العلوي' },
+                { id: 'vlTtZFyEjuE', title: 'الرجل الذي اختطف طائرة ثم اختفى إلى الأبد.. اختفاء دي بي كوبر الغامض | بدر العلوي' },
+                { id: 'GxbvseftkQw', title: 'أذكى نصاب في التاريخ.. طيار وطبيب ومحامي | بدر العلوي' },
+                { id: 'iqwr667_ycU', title: 'هذا الرجل قتل أكبر عدد من البشر في التاريخ... بالخطأ! | بدر العلوي' },
+                { id: '7F_VXLzwIjY', title: 'سارق البنوك الذي هرب من السجن 18 مرة | بدر العلوي' },
+                { id: '8TT2JHodaLg', title: 'الهروب الجنوني من سجن فرنسا بطائرة هليكوبتر | بدر العلوي' },
+                { id: 'V6f8ywFHfK8', title: 'الرجل الجليدي: قاتل المافيا المتوحش | بدر العلوي' },
+                { id: '6OIX_TEtS9M', title: 'خباز في النهار وقاتل متسلسل في الليل (سفاح ألاسكا) | بدر العلوي' },
+                { id: 'BWqwAMmcpRg', title: 'لغز مقتل المدرّس العراقي… والفاعل كان آخر شخص يتوقعه الجميع! | سامح سند' },
+                { id: '57OxGK7CdTQ', title: 'ما فعله قبل لقائها غيّر مسار التحقيق بالكامل | لغز الطالبة الهندية | سامح سند' },
+                { id: 'cNpb4Lt-CVE', title: 'In Secret | The Shock of Betrayal by Those Closest | سامح سند' },
+                { id: 'ZsYR4ZDTKFU', title: 'ديرمواس .. لغز ٥٠ يوم | و رد حق للأم اللي اتظلمت | سامح سند' },
+                { id: 'B7BtYdx3l4E', title: 'Toxic Relationships | A World Beyond Logic | سامح سند' },
+                { id: 'yljAIGsJNic', title: 'Atef\'s Mother | Criminal Investigation Files | سامح سند' },
+                { id: 'v7XvL9tO7_A', title: 'حلقات سامح سند - Sameh Sanad Episodes | سامح سند' },
+                { id: '8vMHEmqbUEI', title: 'Collection No. 33 | Sameh Sanad Official Channel | سامح سند' }
+            ];
+            if (iframe) {
+                iframe.src = `https://www.youtube.com/embed/${vids[0].id}?rel=0&modestbranding=1&playsinline=1`;
+            }
+            grid.innerHTML = vids.map(v => `
+                <div onclick="document.getElementById('history-youtube-iframe').src='https://www.youtube.com/embed/${v.id}?autoplay=1&rel=0&playsinline=1'" class="editorial-card rounded-2xl overflow-hidden cursor-pointer bg-white">
+                    <img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="${v.title}" class="w-full aspect-video object-cover">
+                    <div class="p-3.5 text-xs font-black text-[#04255c] leading-snug">${v.title}</div>
+                </div>
+            `).join('');
+        }
+
+        // Renders regional fuel and currency reference table
+        function renderGovernoratesFuelTable() {
+            const tableBox = document.getElementById('governorates-fuel-table');
+            if (!tableBox) return;
+            const rows = [
+                { city: 'دهۆک', usd: '167,800 IQD', petrol: '1,910 IQD', gas: '2,050 IQD' },
+                { city: 'هەولێر', usd: '167,750 IQD', petrol: '1,900 IQD', gas: '2,040 IQD' },
+                { city: 'سلێمانی', usd: '167,850 IQD', petrol: '1,920 IQD', gas: '2,060 IQD' }
+            ];
+            tableBox.innerHTML = `
+                <div class="overflow-x-auto rounded-2xl border border-slate-200 bg-white">
+                    <table class="w-full text-right text-xs sm:text-sm">
+                        <thead class="bg-slate-50 text-[#04255c] font-black border-b border-slate-200">
+                            <tr>
+                                <th class="p-3.5">پارێزگەه</th>
+                                <th class="p-3.5">100 دۆلار</th>
+                                <th class="p-3.5">بەنزین (1L)</th>
+                                <th class="p-3.5">گازا سپی (1L)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100 font-bold text-slate-700">
+                            ${rows.map(r => `
+                                <tr>
+                                    <td class="p-3.5 font-black text-[#04255c]">${r.city}</td>
+                                    <td class="p-3.5 text-emerald-700" dir="ltr">${r.usd}</td>
+                                    <td class="p-3.5" dir="ltr">${r.petrol}</td>
+                                    <td class="p-3.5" dir="ltr">${r.gas}</td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+        }
+
+        // Renders digital library cards with 3D book covers, page counts, and interactive page reader
+        function renderLibrary() {
+            const grid = document.getElementById('library-grid');
+            if (!grid) return;
+            grid.innerHTML = universityBooks.map(b => `
+                <div class="editorial-card rounded-3xl p-5 flex flex-col justify-between gap-4 bg-white">
+                    <div class="flex gap-4 items-start">
+                        <div class="book-3d-wrapper shrink-0 cursor-pointer" onclick="openBookModal('${b.id}', 0, false)">
+                            <div class="book-3d-object w-24 h-36 rounded-xl bg-gradient-to-br ${b.color} p-3 text-white flex flex-col justify-between border border-white/20">
+                                <span class="text-[9px] font-black bg-white/20 px-1.5 py-0.5 rounded w-fit">${b.pages.length} کورتەبەش</span>
+                                <span class="text-[11px] font-black leading-snug line-clamp-4">${b.title}</span>
+                            </div>
+                        </div>
+                        <div class="space-y-1.5 text-right flex-1">
+                            <span class="inline-block px-2.5 py-0.5 rounded-md bg-blue-50 text-[#0657e4] text-[10px] font-black">${b.category}</span>
+                            <h3 class="text-sm sm:text-base font-black text-[#04255c] leading-snug">${b.title}</h3>
+                            <p class="text-[11px] text-slate-500 font-bold">${b.author}</p>
+                            <p class="text-xs text-slate-600 leading-relaxed line-clamp-3 pt-1">${b.summary}</p>
+                        </div>
+                    </div>
+                    <div class="pt-3 border-t border-slate-100 space-y-2.5">
+                        <div class="flex flex-wrap gap-1.5">
+                            ${b.pages.map((p, idx) => `
+                                <button type="button" onclick="openBookModal('${b.id}', ${idx}, false)" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-blue-50 text-[#04255c] hover:text-[#0657e4] text-[10px] font-extrabold transition">
+                                    ${p.pageNum}
+                                </button>
+                            `).join('')}
+                        </div>
+                        <div class="flex gap-2">
+                            <button type="button" onclick="openBookModal('${b.id}', 0, false)" class="flex-1 py-2.5 rounded-xl bg-[#0657e4] hover:bg-[#04255c] text-white text-xs font-black transition flex items-center justify-center gap-1.5 shadow-sm">
+                                <i class="fa-solid fa-book-open"></i> خواندنا لاپەڕان
+                            </button>
+                            <button type="button" onclick="openBookModal('${b.id}', 0, true)" class="px-3.5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-black transition flex items-center justify-center gap-1.5 shadow-sm">
+                                <i class="fa-solid fa-print"></i> پێشاندانا چاپی
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Initializes Leaflet interactive map centered on Duhok with quick city pills
+        function initLeafletMap() {
+            const container = document.getElementById('world-leaflet-map');
+            const quickCities = document.getElementById('map-quick-cities');
+            if (!container || typeof L === 'undefined') return;
+
+            const cities = [
+                { name: 'دهۆک', coords: [36.8669, 42.9503] },
+                { name: 'هەولێر', coords: [36.1911, 44.0092] },
+                { name: 'سلێمانی', coords: [35.5613, 45.4308] },
+                { name: 'زاخۆ', coords: [37.1436, 42.6859] }
+            ];
+
+            if (!leafletMap) {
+                leafletMap = L.map('world-leaflet-map').setView([36.8669, 42.9503], 8);
+                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '&copy; OpenStreetMap' }).addTo(leafletMap);
+                cities.forEach(c => {
+                    L.marker(c.coords).addTo(leafletMap).bindPopup(c.name);
+                });
+            }
+
+            if (quickCities && !quickCities.dataset.rendered) {
+                quickCities.dataset.rendered = '1';
+                quickCities.innerHTML = cities.map(c => `
+                    <button type="button" onclick="leafletMap && leafletMap.setView([${c.coords[0]}, ${c.coords[1]}], 10)" class="px-3.5 py-1.5 rounded-xl bg-blue-50 hover:bg-[#0657e4] text-[#04255c] hover:text-white text-xs font-black transition">
+                        ${c.name}
+                    </button>
+                `).join('');
+            }
+
+            setTimeout(() => leafletMap.invalidateSize(), 150);
+        }
+
+        // Set window.NEW_PORTAL_NEWS_FEED_URL to a CORS-enabled JSON endpoint returning an array,
+        // or an object with an "articles" or "items" array. Each item needs a title.
+        window.syncRudawFeed = async function() {
+            const status = document.getElementById('news-feed-status');
+            const feedUrl = String(window.NEW_PORTAL_NEWS_FEED_URL || '').trim();
+            const query = document.getElementById('global-search-input')?.value || '';
+            if (!feedUrl) {
+                if (status) status.textContent = 'هەواڵێن نموونەیی نیشان ددرێن؛ فیدا ڕاستەوخۆ ڤە نەکرییە.';
+                renderNews(query);
+                return;
+            }
+
+            if (status) status.textContent = 'نووچە دێ هێن...';
+            try {
+                const response = await fetch(feedUrl, { headers: { Accept: 'application/json' } });
+                if (!response.ok) throw new Error(`News feed HTTP ${response.status}`);
+                const payload = await response.json();
+                const entries = Array.isArray(payload) ? payload : (payload?.articles || payload?.items);
+                if (!Array.isArray(entries)) throw new Error('Expected a JSON article array');
+
+                const articles = entries.filter(entry => entry && String(entry.title || '').trim()).slice(0, 30).map((entry, index) => {
+                    const rawCategory = String(entry.category || '').toLowerCase();
+                    const allowedCategories = ['iraq_kurdistan', 'diplomacy', 'arabic_live', 'alhadath'];
+                    const category = allowedCategories.includes(rawCategory) ? rawCategory : 'iraq_kurdistan';
+                    const summary = String(entry.summary || entry.description || '').trim();
+                    return {
+                        id: 900000 + index,
+                        category,
+                        catLabel: String(entry.catLabel || entry.categoryName || entry.category || 'نووچە'),
+                        image: safeNewsImageUrl(entry.image || entry.imageUrl || ''),
+                        person: String(entry.person || entry.source || 'News feed'),
+                        date: String(entry.date || ''),
+                        title: String(entry.title).trim(),
+                        summary,
+                        content: String(entry.content || summary || entry.title).trim()
+                    };
+                });
+                if (!articles.length) throw new Error('The news feed returned no usable articles');
+
+                newsData = articles;
+                currentNewsFilter = 'all';
+                Object.keys(translatedNewsCache).forEach(lang => delete translatedNewsCache[lang]);
+                translatedNewsCache.ku_badini = {};
+                filterNews('all');
+                syncHeroAndTickerWithLanguage('ku_badini');
+                if (currentLang !== 'ku_badini' && geminiApiKey) await window.changeLanguage(currentLang);
+                if (status) status.textContent = currentLang !== 'ku_badini' && !geminiApiKey
+                    ? 'هەواڵێن نوو هاتن؛ بۆ وەرگێڕانا وان کلیلیدێ Gemini چالاک بکە.'
+                    : `هەواڵێن نوو هاتن (${articles.length}).`;
+            } catch (_) {
+                if (status) status.textContent = 'فیدا نوو نەهات؛ هەواڵێن نموونەیی/پێشوویی نیشان ددرێن.';
+                renderNews(query);
+            }
+        };
+
+        // Opens SciSpace academic research session or searches academic papers directly
+        window.openSciSpaceSearch = function(e) {
+            e.preventDefault();
+            const q = document.getElementById('scispace-query-input')?.value?.trim();
+            const targetUrl = q
+                ? `https://scispace.com/search?q=${encodeURIComponent(q)}`
+                : 'https://scispace.com/chat/01a272b3-e6d6-7e70-8827-19ee021fbd4b';
+            window.open(targetUrl, '_blank', 'noopener,noreferrer');
+        };
+
+        // Scrolls to NEW TV programs strip on the home view
+        window.scrollToAvaPrograms = function() {
+            switchSection('all');
+            setTimeout(() => document.getElementById('ava-tv-programs-strip')?.scrollIntoView({ behavior: 'smooth' }), 80);
+        };
+
+        // Applies or removes Dark Mode theme and updates header icon
+        function applyDarkModeState(isDark) {
+            document.body.classList.toggle('dark-mode', isDark);
+            const icon = document.getElementById('dark-mode-icon');
+            const btn = document.getElementById('dark-mode-toggle-btn');
+            if (icon) {
+                icon.className = isDark ? 'fa-solid fa-sun text-amber-300' : 'fa-solid fa-moon text-amber-300';
+            }
+            if (btn) {
+                btn.title = isDark ? 'لایت مۆد (ڕۆژ)' : 'دارک مۆد (شەڤ)';
+            }
+        }
+
+        // Toggles Dark Mode on and off and saves preference in localStorage
+        window.toggleDarkMode = function() {
+            const nextDark = !document.body.classList.contains('dark-mode');
+            applyDarkModeState(nextDark);
+            try {
+                localStorage.setItem('new_portal_dark_mode', nextDark ? '1' : '0');
+            } catch (_) {}
+        };
+
+        // Bootstraps initial UI components on page load
+        window.addEventListener('DOMContentLoaded', function() {
+            let savedDark = false;
+            try {
+                const stored = localStorage.getItem('new_portal_dark_mode');
+                savedDark = stored !== null
+                    ? stored === '1'
+                    : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+            } catch (_) {}
+            applyDarkModeState(savedDark);
+
+            renderNews();
+            syncHeroAndTickerWithLanguage('ku_badini');
+            syncRudawFeed();
+            renderChannelList();
+            renderRadioStations();
+            renderGovernoratesFuelTable();
+            switchSection('all');
+        });
+    </script>
+</body>
+
+</html>
